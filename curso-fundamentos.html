@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fundamentos de la Naturopatía | Curso</title>
-  <!-- Supabase -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -235,17 +234,16 @@
       </div>
     </div>
   </header>
+
   <div class="container" id="app">
-    <!-- Loading -->
     <div id="loading" style="text-align:center; padding:4rem 0;">
       <p>Cargando...</p>
     </div>
-    <!-- AUTH SECTION -->
+
     <div id="auth-section" style="display:none;">
       <div class="auth-box">
         <h2 id="auth-title">Iniciar Sesión</h2>
         <div id="auth-error" class="error-msg"></div>
-      
         <form id="auth-form">
           <input type="text" id="full-name" placeholder="Nombre completo" style="display:none;">
           <input type="email" id="email" placeholder="Correo electrónico" required>
@@ -258,7 +256,7 @@
         </div>
       </div>
     </div>
-    <!-- LOCKED -->
+
     <div id="locked-section" style="display:none;">
       <div class="locked-box">
         <h2>Curso bloqueado</h2>
@@ -267,7 +265,7 @@
         <a href="cursos.html" class="btn">Ver cursos</a>
       </div>
     </div>
-    <!-- COURSE CONTENT -->
+
     <div id="course-section" style="display:none;">
       <div class="user-bar">
         <span id="user-email"></span>
@@ -384,24 +382,22 @@
       </div>
     </div>
   </div>
+
   <footer>
     © 2026 Naturopatía · Drs. Néstor & Frania Lepe
   </footer>
 
   <script>
-    // ========== SUPABASE SETUP ==========
     const SUPABASE_URL = 'https://rrkynndpsphrghtequpc.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJya3lubmRwc3BocmdodGVxdXBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU3NjEwNzYsImV4cCI6MjEwMTMzNzA3Nn0.P8Klj0UUJ58miAL2bjR1_iagxyA1TjNXxonb1SYLy6w';
 
-    console.log('Starting Supabase...');
-
-    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    // IMPORTANT: use a different name to avoid conflict with the library
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     let COURSE_ID = null;
     let currentUser = null;
 
     function showSection(id) {
-      console.log('Showing section:', id);
       ['loading', 'auth-section', 'locked-section', 'course-section'].forEach(s => {
         const el = document.getElementById(s);
         if (el) el.style.display = 'none';
@@ -432,7 +428,7 @@
 
       try {
         if (isSignUp) {
-          const { data, error } = await supabase.auth.signUp({
+          const { data, error } = await supabaseClient.auth.signUp({
             email,
             password,
             options: { data: { full_name: fullName } }
@@ -443,7 +439,7 @@
             errorEl.textContent = 'Cuenta creada. Ahora puedes iniciar sesión.';
           }
         } else {
-          const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+          const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
           if (error) {
             errorEl.textContent = error.message;
           }
@@ -454,7 +450,7 @@
     });
 
     async function logout() {
-      await supabase.auth.signOut();
+      await supabaseClient.auth.signOut();
       location.reload();
     }
 
@@ -463,7 +459,7 @@
       document.getElementById('user-email').textContent = user.email;
 
       try {
-        const { data: course, error: courseError } = await supabase
+        const { data: course, error: courseError } = await supabaseClient
           .from('courses')
           .select('id')
           .eq('slug', 'fundamentos-naturopatia')
@@ -476,7 +472,7 @@
         }
         COURSE_ID = course.id;
 
-        const { data: enrollment } = await supabase
+        const { data: enrollment } = await supabaseClient
           .from('enrollments')
           .select('id')
           .eq('user_id', user.id)
@@ -512,7 +508,7 @@
       }
 
       try {
-        await supabase.from('quiz_attempts').insert({
+        await supabaseClient.from('quiz_attempts').insert({
           user_id: currentUser.id,
           course_id: COURSE_ID,
           score: score,
@@ -533,19 +529,15 @@
     });
 
     async function init() {
-      console.log('Init started');
       try {
-        // Fallback: if Supabase takes too long, show login anyway
         const timeout = setTimeout(() => {
-          console.log('Timeout - forcing auth section');
           showSection('auth-section');
         }, 4000);
 
-        const { data: { session }, error } = await supabase.auth.getSession();
+        const { data: { session }, error } = await supabaseClient.auth.getSession();
         clearTimeout(timeout);
 
         if (error) {
-          console.error('getSession error:', error);
           showSection('auth-section');
           return;
         }
@@ -556,7 +548,7 @@
           showSection('auth-section');
         }
 
-        supabase.auth.onAuthStateChange(async (event, session) => {
+        supabaseClient.auth.onAuthStateChange(async (event, session) => {
           if (session?.user) {
             await checkAccess(session.user);
           } else {
@@ -572,7 +564,6 @@
     if (window.supabase) {
       init();
     } else {
-      console.error('Supabase library not loaded');
       showSection('auth-section');
     }
   </script>
