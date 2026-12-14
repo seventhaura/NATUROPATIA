@@ -12,8 +12,11 @@ interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  hero?: boolean;
 }
-const { locale, title, description, noindex = false } = Astro.props;
+const { locale, title, description, noindex = false, hero = false } = Astro.props;
+const sunAvif = `${asset('media/sun-bg-1280.avif')} 1280w, ${asset('media/sun-bg-1920.avif')} 1920w`;
+const sunWebp = `${asset('media/sun-bg-1280.webp')} 1280w, ${asset('media/sun-bg-1920.webp')} 1920w`;
 const t = useCopy(locale);
 const fullTitle = title.includes(t.siteName) ? title : `${title} · ${t.siteName}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -101,7 +104,13 @@ const jsonLd = {
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image.href} />
-    <meta name="theme-color" content="#301100" />
+    <meta name="theme-color" content="#1b2e24" />
+    {hero && (
+      <>
+        <link rel="preload" as="image" type="image/avif" href={asset('media/sun-bg-1920.avif')} imagesrcset={sunAvif} imagesizes="100vw" />
+        <link rel="preload" as="image" type="image/webp" href={asset('media/sun-bg-1920.webp')} imagesrcset={sunWebp} imagesizes="100vw" />
+      </>
+    )}
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href={asset('favicon.ico')} sizes="32x32" />
     <link rel="apple-touch-icon" href={asset('media/apple-touch.png')} />
@@ -111,7 +120,7 @@ const jsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <ClientRouter />
   </head>
-  <body>
+  <body class:list={[{ 'has-hero': hero }]}>
     <a class="skip" href="#main">{locale === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
     <Header locale={locale} />
     <main id="main">
