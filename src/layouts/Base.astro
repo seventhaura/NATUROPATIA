@@ -15,8 +15,8 @@ interface Props {
   hero?: boolean;
 }
 const { locale, title, description, noindex = false, hero = false } = Astro.props;
-const sunAvif = `${asset('media/sun-bg-1280.avif')} 1280w, ${asset('media/sun-bg-1920.avif')} 1920w`;
-const sunWebp = `${asset('media/sun-bg-1280.webp')} 1280w, ${asset('media/sun-bg-1920.webp')} 1920w`;
+const dewAvif = `${asset('media/dew-bg-1280.avif')} 1280w, ${asset('media/dew-bg-1920.avif')} 1920w`;
+const dewWebp = `${asset('media/dew-bg-1280.webp')} 1280w, ${asset('media/dew-bg-1920.webp')} 1920w`;
 const t = useCopy(locale);
 const fullTitle = title.includes(t.siteName) ? title : `${title} · ${t.siteName}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -104,11 +104,11 @@ const jsonLd = {
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image.href} />
-    <meta name="theme-color" content="#1b2e24" />
+    <meta name="theme-color" content="#301100" />
     {hero && (
       <>
-        <link rel="preload" as="image" type="image/avif" href={asset('media/sun-bg-1920.avif')} imagesrcset={sunAvif} imagesizes="100vw" />
-        <link rel="preload" as="image" type="image/webp" href={asset('media/sun-bg-1920.webp')} imagesrcset={sunWebp} imagesizes="100vw" />
+        <link rel="preload" as="image" type="image/avif" href={asset('media/dew-bg-1920.avif')} imagesrcset={dewAvif} imagesizes="100vw" />
+        <link rel="preload" as="image" type="image/webp" href={asset('media/dew-bg-1920.webp')} imagesrcset={dewWebp} imagesizes="100vw" />
       </>
     )}
     {noindex && <meta name="robots" content="noindex" />}
@@ -120,7 +120,7 @@ const jsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <ClientRouter />
   </head>
-  <body class:list={[{ 'has-hero': hero }]}>
+  <body>
     <a class="skip" href="#main">{locale === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
     <Header locale={locale} />
     <main id="main">
