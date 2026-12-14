@@ -79,6 +79,21 @@ const links = [
     panel.hidden = true;
     toggle.setAttribute('aria-expanded', 'false');
     toggle.textContent = toggle.dataset.labelOpen || toggle.textContent || '';
+    syncHeader();
+  }
+
+  function syncHeader() {
+    const header = document.querySelector('.site-header');
+    if (!header) return;
+    const hero = document.querySelector('.hero-bleed');
+    const toggle = button();
+    const open = toggle?.getAttribute('aria-expanded') === 'true';
+    if (!document.body.classList.contains('has-hero') || !hero) {
+      header.classList.add('is-solid');
+      return;
+    }
+    const past = window.scrollY + header.offsetHeight > hero.offsetHeight - 24;
+    header.classList.toggle('is-solid', past || open);
   }
 
   document.addEventListener('click', (event) => {
@@ -93,6 +108,7 @@ const links = [
       if (!toggle.dataset.labelOpen) toggle.dataset.labelOpen = toggle.textContent || 'Menu';
       if (!toggle.dataset.labelClose) toggle.dataset.labelClose = document.documentElement.lang === 'en' ? 'Close' : 'Cerrar';
       toggle.textContent = open ? toggle.dataset.labelClose : toggle.dataset.labelOpen;
+      syncHeader();
       return;
     }
     if (target?.closest('#mobile-nav a')) closeMenu();
@@ -102,5 +118,16 @@ const links = [
     if (event.key === 'Escape') closeMenu();
   });
 
-  document.addEventListener('astro:page-load', () => closeMenu());
+  const win = window as Window & { __natHeaderScroll?: boolean };
+  if (!win.__natHeaderScroll) {
+    win.__natHeaderScroll = true;
+    document.addEventListener('scroll', syncHeader, { passive: true });
+    window.addEventListener('resize', syncHeader);
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    closeMenu();
+    syncHeader();
+  });
+  syncHeader();
 </script>
