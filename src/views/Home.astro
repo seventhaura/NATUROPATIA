@@ -16,25 +16,41 @@ const featured = [courses[0], courses[1], courses[2]];
 ---
 
 <Base locale={locale} title={t.home.title} description={t.home.description}>
-  <section class="wrap hero">
-    <div>
-      <p class="eyebrow">{t.home.eyebrow}</p>
-      <h1>
-        {locale === 'es' ? <>Un lugar para formar <em>naturópatas</em> holísticos</> : <>A place to train <em>holistic</em> naturopaths</>}
-      </h1>
-      <p class="lead">{t.home.lead}</p>
-      <div class="hero-actions">
-        <a class="btn btn-gold" href={pageHref(locale, 'citas')}>{t.cta.book}</a>
-        <a class="btn btn-green" href={pageHref(locale, 'cursos')}>{t.cta.courses}</a>
+  <section class="hero-bleed">
+    <picture class="hero-bg">
+      <source
+        type="image/avif"
+        srcset={`${asset('media/leaf-bg-1280.avif')} 1280w, ${asset('media/leaf-bg-1920.avif')} 1920w`}
+        sizes="100vw"
+      />
+      <source
+        type="image/webp"
+        srcset={`${asset('media/leaf-bg-1280.webp')} 1280w, ${asset('media/leaf-bg-1920.webp')} 1920w`}
+        sizes="100vw"
+      />
+      <img src={asset('media/leaf-bg-1920.webp')} width="1920" height="1080" alt="" />
+    </picture>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow">{t.home.eyebrow}</p>
+        <h1>
+          {locale === 'es' ? <>Un lugar para formar <em>naturópatas</em> holísticos</> : <>A place to train <em>holistic</em> naturopaths</>}
+        </h1>
+        <p class="lead">{t.home.lead}</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href={pageHref(locale, 'citas')}>{t.cta.book}</a>
+          <a class="btn btn-green" href={pageHref(locale, 'cursos')}>{t.cta.courses}</a>
+        </div>
+        <div class="hero-phones">
+          <a href={`tel:${doctors.frania.tel}`}>{doctors.frania.name} · {doctors.frania.phoneDisplay}</a>
+          <a href={`tel:${doctors.nestor.tel}`}>{doctors.nestor.name} · {doctors.nestor.phoneDisplay}</a>
+        </div>
       </div>
-      <div class="hero-phones">
-        <a href={`tel:${doctors.frania.tel}`}>{doctors.frania.name} · {doctors.frania.phoneDisplay}</a>
-        <a href={`tel:${doctors.nestor.tel}`}>{doctors.nestor.name} · {doctors.nestor.phoneDisplay}</a>
+      <div class="hero-media">
+        <img class="hero-photo" src={asset('media/stock-students.webp')} width="1400" height="933" alt={locale === 'es' ? 'Estudiantes en formación clínica, practicando la toma de presión con un estetoscopio' : 'Students in clinical training, practicing a blood-pressure check with a stethoscope'} fetchpriority="high" />
+        <img class="hero-float" src={asset('media/real-selfie.webp')} width="900" height="675" alt={locale === 'es' ? 'Selfie de los doctores en el instituto' : 'The doctors’ selfie at the institute'} />
       </div>
-    </div>
-    <div class="hero-media">
-      <img class="hero-photo" src={asset('media/stock-hero.webp')} width="1400" height="934" alt={locale === 'es' ? 'Práctica tranquila de bienestar' : 'A quiet wellness practice'} fetchpriority="high" />
-      <img class="hero-float" src={asset('media/real-selfie.webp')} width="900" height="675" alt={locale === 'es' ? 'Selfie de los doctores en el instituto' : 'The doctors’ selfie at the institute'} />
     </div>
   </section>
   <PhotoMarquee locale={locale} />

@@ -79,20 +79,10 @@ const en = locale === 'en';
     )}
 
     {kind === 'clase' && (
-      <>
-        <div>
-          <label for="city">{t.classesPage.city}</label>
-          <select id="city" name="city" required>
-            <option value={t.classesPage.cityHouston}>{t.classesPage.cityHouston}</option>
-            <option value={t.classesPage.cityDallas}>{t.classesPage.cityDallas}</option>
-            <option value={t.classesPage.cityEither}>{t.classesPage.cityEither}</option>
-          </select>
-        </div>
-        <div>
-          <label for="interest">{t.classesPage.interest}</label>
-          <input id="interest" name="interest" required />
-        </div>
-      </>
+      <div>
+        <label for="interest">{t.classesPage.interest}</label>
+        <input id="interest" name="interest" required />
+      </div>
     )}
 
     {kind === 'pedido' && (

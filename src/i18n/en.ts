@@ -61,16 +61,16 @@ export const en: Copy = {
     email: 'Email',
     message: 'Message',
     optional: 'optional',
-    dallasNote:
+    addressNote:
       'The institute address is 8233 Windfern Rd, Houston, TX 77040.',
   },
   home: {
     title: 'International Institute of Naturopathy',
     description:
       'A naturopathy institute in Houston, Texas. Classes, online courses, and visits with Dr. Néstor Lepe and Dra. Frania Parada.',
-    announce: 'In-person classes in Houston and Dallas.',
+    announce: 'In-person classes in Houston.',
     announceLink: 'Reserve your place',
-    eyebrow: 'Houston and Dallas',
+    eyebrow: 'Houston',
     h1: 'A place to train holistic naturopaths',
     lead: 'The answer is to learn something new every day. Dr. Néstor Lepe and Dra. Frania Parada share the institute’s work: classes, online courses, and individual visits.',
     photoAlt: 'Institute group in a classroom.',
@@ -79,9 +79,9 @@ export const en: Copy = {
     pathCoursesText:
       'Eight courses published on Sabionet. Three cost $220 USD and five are free. Enrollment and access happen on that platform.',
     pathCoursesCta: 'See the courses',
-    pathClassesTitle: 'Classes in Houston and Dallas',
+    pathClassesTitle: 'Classes in Houston',
     pathClassesText:
-      'Herbal studies, iridology, nutrition, homeopathy, anatomy, reflexology, and more. Classes meet in Houston and Dallas. Online courses are open.',
+      'Herbal studies, iridology, nutrition, homeopathy, anatomy, reflexology, and more. Classes meet in Houston. Online courses are open.',
     pathClassesCta: 'See subjects and reserve',
     pathVisitTitle: 'A visit with the doctors',
     pathVisitText:
@@ -147,23 +147,19 @@ export const en: Copy = {
     title: 'In-person classes',
     description:
       'The institute’s subjects, and a form to reserve a place by email.',
-    eyebrow: 'Houston and Dallas',
+    eyebrow: 'Houston',
     h1: 'In-person classes',
-    lead: 'The institute trains people who want to become holistic naturopaths. Classes meet in Houston and Dallas, and the online courses are open.',
+    lead: 'The institute trains people who want to become holistic naturopaths. Classes meet in Houston, and the online courses are open.',
     datesTitle: 'Next date: to be confirmed',
     dates:
-      'The institute’s site shows three notices at once: classes in April in Houston and Dallas, a next start in March 2026 in Houston, and a start in September 2025 in Houston and Dallas. They do not match. Confirm the next date by phone.',
+      'The next class date in Houston is not published. Confirm it by phone.',
     priceTitle: 'Tuition: not published',
     price: 'The institute’s site does not publish the cost of in-person classes. Ask when you reserve.',
     planTitle: 'Subjects taught',
     planLead: 'Text from the institute’s courses page, with spelling cleaned up and the meaning kept.',
     scannerTitle: 'They also announce the scanner',
     formTitle: 'Reserve a place',
-    formLead: 'Say whether you want to study in Houston or Dallas. The message is prepared by email for both doctors.',
-    city: 'City',
-    cityHouston: 'Houston',
-    cityDallas: 'Dallas',
-    cityEither: 'Not sure yet',
+    formLead: 'Classes are in Houston. The message is prepared by email for both doctors.',
     interest: 'What you want to study',
   },
   appointments: {
@@ -246,7 +242,7 @@ export const en: Copy = {
       },
       {
         q: 'Where are the in-person classes?',
-        a: 'Classes meet in Houston and Dallas. The institute address is 8233 Windfern Rd, Houston, TX 77040.',
+        a: 'Classes meet in Houston. The institute address is 8233 Windfern Rd, Houston, TX 77040.',
       },
       {
         q: 'How much are the online courses?',
