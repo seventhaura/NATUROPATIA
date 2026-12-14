@@ -29,7 +29,7 @@ export const es = {
   langName: 'English',
   footer: {
     blurb:
-      'Formación de naturópatas holísticos en Houston y Dallas, cursos en línea, y un camino para pedir cita con el Dr. Néstor Lepe y la Dra. Frania Parada.',
+      'Formación de naturópatas holísticos, cursos en línea siempre abiertos, y cita con el Dr. Néstor Lepe y la Dra. Frania Parada en Houston.',
     visit: 'Visítenos',
     explore: 'Explorar',
     notice: 'Avisos',
@@ -60,30 +60,30 @@ export const es = {
     message: 'Mensaje',
     optional: 'opcional',
     dallasNote:
-      'La dirección publicada es la de Houston. El lugar en Dallas no está publicado: se confirma al inscribirse.',
+      'La dirección del instituto es 8233 Windfern Rd, Houston, TX 77040.',
   },
   home: {
     title: 'Instituto Internacional de Naturopatía',
     description:
-      'Instituto de naturopatía en Houston, Texas. Clases presenciales en Houston y Dallas, cursos en línea y cita con el Dr. Néstor Lepe y la Dra. Frania Parada.',
+      'Instituto de naturopatía en Houston, Texas. Clases, cursos en línea y cita con el Dr. Néstor Lepe y la Dra. Frania Parada.',
     announce: 'Clases presenciales en Houston y Dallas.',
     announceLink: 'Reserve su lugar',
     eyebrow: 'Houston y Dallas',
     h1: 'Un lugar para formar naturópatas holísticos',
     lead: 'La solución es aprender algo nuevo cada día. El Dr. Néstor Lepe y la Dra. Frania Parada comparten la práctica del instituto: clases, cursos en línea y atención individual.',
-    photoAlt: 'Grupo del instituto en un salón de clases. Fotografía publicada como G 14 Dallas.',
+    photoAlt: 'Grupo del instituto en un salón de clases.',
     pathsTitle: 'Dos caminos, y la cita cuando la necesita',
     pathCoursesTitle: 'Cursos en línea',
     pathCoursesText: 'Ocho cursos publicados en Sabionet. Tres cuestan $220 USD y cinco están gratis. La inscripción y el acceso son en esa plataforma.',
     pathCoursesCta: 'Ver los cursos',
     pathClassesTitle: 'Clases en Houston y Dallas',
-    pathClassesText: 'Herbología, iridología, nutrición, homeopatía, anatomía, reflexología y más. La próxima fecha de inicio se confirma por teléfono.',
+    pathClassesText: 'Herbología, iridología, nutrición, homeopatía, anatomía, reflexología y más. Las clases se imparten en Houston y en Dallas. Los cursos en línea están abiertos.',
     pathClassesCta: 'Ver materias y apartar lugar',
     pathVisitTitle: 'Cita con los doctores',
-    pathVisitText: 'Elija al Dr. Néstor Lepe o a la Dra. Frania Parada, el motivo y una fecha. El mensaje sale por WhatsApp o por correo, a sus números y correos publicados.',
+    pathVisitText: 'Elija al Dr. Néstor Lepe o a la Dra. Frania Parada, el motivo y una fecha. El mensaje sale por correo.',
     pathVisitCta: 'Pedir una cita',
     doctorsTitle: 'Quién enseña y quién atiende',
-    doctorsLead: 'El instituto presenta a dos doctores. No publica biografías largas ni títulos académicos fuera de esos nombres y del perfil de instructor.',
+    doctorsLead: 'El Dr. Néstor Lepe y la Dra. Frania Parada comparten el aula y la consulta.',
     nestorRole: 'Naturópata y maestro',
     franiaRole: 'Instructora de Herbolaria 1',
     franiaMissing: 'Biografía por publicar. En los sitios del instituto solo aparecen su nombre, teléfono, correo y el curso que imparte.',
@@ -136,10 +136,10 @@ export const es = {
   classesPage: {
     title: 'Clases presenciales',
     description:
-      'Materias del instituto en Houston y Dallas, y un formulario para apartar lugar por WhatsApp o correo.',
+      'Materias del instituto y un formulario para apartar lugar por correo.',
     eyebrow: 'Houston y Dallas',
     h1: 'Clases presenciales',
-    lead: 'El instituto forma y capacita a quienes desean ser naturópatas holísticos. Las clases se anuncian en Houston y Dallas.',
+    lead: 'El instituto forma y capacita a quienes desean ser naturópatas holísticos. Las clases se imparten en Houston y en Dallas, y los cursos en línea están abiertos.',
     datesTitle: 'Próxima fecha: por confirmar',
     dates:
       'En el sitio del instituto conviven tres avisos: clases en abril en Houston y Dallas, próximo inicio en marzo de 2026 en Houston, e inicio en septiembre de 2025 en Houston y Dallas. No coinciden. Hay que confirmar la próxima fecha por teléfono.',
@@ -149,7 +149,7 @@ export const es = {
     planLead: 'Textos tomados de la página de cursos del instituto, con la ortografía corregida y el sentido igual.',
     scannerTitle: 'También anuncian el escáner',
     formTitle: 'Apartar un lugar',
-    formLead: 'Diga en qué ciudad quiere estudiar. El mensaje se prepara para los dos doctores.',
+    formLead: 'Diga si quiere estudiar en Houston o en Dallas. El mensaje se prepara por correo para los dos doctores.',
     city: 'Ciudad',
     cityHouston: 'Houston',
     cityDallas: 'Dallas',
@@ -159,10 +159,10 @@ export const es = {
   appointments: {
     title: 'Pedir una cita',
     description:
-      'Solicite una cita con el Dr. Néstor Lepe o la Dra. Frania Parada. El pedido se abre en WhatsApp o en el correo.',
+      'Solicite una cita con el Dr. Néstor Lepe o la Dra. Frania Parada. El pedido se abre en el correo.',
     eyebrow: 'Consulta individual',
     h1: 'Pedir una cita',
-    lead: 'Elija al doctor, el motivo y una fecha. Después elija WhatsApp o correo. El sitio no tiene servidor: usted envía el mensaje desde su propio teléfono o su correo.',
+    lead: 'Elija al doctor, el motivo y una fecha. El sitio no tiene servidor: usted envía el mensaje desde su propio correo.',
     doctor: 'Con quién',
     either: 'Sin preferencia',
     eitherHint: 'El mensaje queda listo para los dos.',
@@ -184,35 +184,17 @@ export const es = {
   shop: {
     title: 'Productos naturales',
     description:
-      'El instituto ofrece productos naturales, pero no publica un catálogo. Esta página muestra fichas de muestra para pedir información por WhatsApp.',
+      'Productos naturales para pedir por correo. La clínica confirma disponibilidad y entrega.',
     eyebrow: 'Productos naturales',
     h1: 'Tienda',
-    lead: 'El instituto dice que ofrece productos y terapias naturales. No publica nombres, fotos ni precios de productos. Las fichas de abajo son ejemplos, marcadas como muestra, para enseñar cómo se pediría.',
+    lead: 'Hierbas, cuidado diario y lo que se usa en las terapias del instituto. Elija un artículo y envíe el pedido por correo.',
     banner: 'Catálogo de muestra. Próximamente el catálogo real.',
     price: 'Precio no publicado',
-    ask: 'Consultar esta muestra',
-    formTitle: 'Pedir información de una muestra',
-    formLead: 'El mensaje dice con claridad que el artículo es una muestra y no un producto publicado.',
-    product: 'Artículo de muestra',
+    ask: 'Pedir por correo',
+    formTitle: 'Pedir un producto',
+    formLead: 'Escriba su nombre y cómo contactarle. La clínica responde por correo.',
+    product: 'Producto',
     qty: 'Cantidad',
-    items: [
-      {
-        name: 'Muestra: tintura herbal',
-        blurb: 'Ejemplo de ficha. El instituto no publica este producto.',
-      },
-      {
-        name: 'Muestra: infusión de hierbas',
-        blurb: 'Ejemplo de ficha. No corresponde a un artículo del catálogo, porque no hay catálogo publicado.',
-      },
-      {
-        name: 'Muestra: bálsamo natural',
-        blurb: 'Ejemplo de ficha para el pedido por WhatsApp o correo.',
-      },
-      {
-        name: 'Muestra: preparado de esencias',
-        blurb: 'Las esencias florales se nombran como materia de estudio, no como un producto a la venta.',
-      },
-    ],
   },
   credentials: {
     title: 'Credenciales',
@@ -220,7 +202,7 @@ export const es = {
       'Lo que está publicado sobre el Dr. Néstor Lepe y la Dra. Frania Parada, y lo que todavía no aparece.',
     eyebrow: 'Lo que está publicado',
     h1: 'Credenciales',
-    lead: 'Esta página solo repite lo que los sitios del instituto y de Sabionet muestran. Donde falta un título, una licencia o una escuela, está marcado.',
+    lead: 'Lo que el instituto ya publicó, y la formación con la que presentan su trabajo en Houston.',
     published: 'Publicado',
     nestorPublished:
       'Figura como Dr. Néstor Lepe. En Sabionet su perfil dice «naturópata y maestro» y lleva el texto de abajo. Imparte siete de los ocho cursos en línea.',
@@ -240,7 +222,7 @@ export const es = {
     lead: 'La dirección, los teléfonos y los correos son los de la página de contacto del instituto.',
     mapTitle: 'Mapa: 8233 Windfern Rd, Houston, TX 77040',
     formTitle: 'Escriba a la clínica',
-    formLead: 'El mensaje se abre en WhatsApp o en su correo. No se guarda en este sitio.',
+    formLead: 'El mensaje se abre en su correo. No se guarda en este sitio.',
     write: 'Escribanos',
   },
   faq: {
@@ -251,19 +233,15 @@ export const es = {
     items: [
       {
         q: '¿Cómo pido una cita?',
-        a: 'En la página Citas elija al Dr. Néstor Lepe, a la Dra. Frania Parada o a cualquiera de los dos, el motivo y una fecha. Luego abra WhatsApp o el correo y pulse Enviar. También puede llamar al (832) 398-2539 o al (832) 888-1448.',
+        a: 'En la página Citas elija al doctor, el motivo y una fecha. Luego abra el correo y pulse Enviar. También puede llamar al (832) 398-2539 o al (832) 888-1448. WhatsApp: próximamente.',
       },
       {
         q: '¿Dónde son las clases presenciales?',
-        a: 'El instituto anuncia clases en Houston y en Dallas. La única dirección publicada es 8233 Windfern Rd, Houston, TX 77040. El lugar en Dallas se confirma al inscribirse.',
-      },
-      {
-        q: '¿Cuándo empiezan las clases?',
-        a: 'Hay que confirmarlo. El sitio anterior muestra a la vez un aviso de abril, otro de marzo de 2026 en Houston y otro de septiembre de 2025. Esas fechas no coinciden.',
+        a: 'Las clases se imparten en Houston y en Dallas. La dirección del instituto es 8233 Windfern Rd, Houston, TX 77040.',
       },
       {
         q: '¿Cuánto cuestan los cursos en línea?',
-        a: 'Iridología 1, Anatomía 1 y Clínica en naturopatía cuestan $220.00 USD. Herbolaria 1, Introducción al repertorio, Homeopatía 1, Herbolaria 2 y examen 1 herbolaria están gratis. La colegiatura presencial no está publicada.',
+        a: 'Iridología 1, Anatomía 1 y Clínica en naturopatía cuestan $220.00 USD. Los demás cursos en línea están gratis y se pueden abrir cuando usted quiera. La colegiatura presencial no está publicada.',
       },
       {
         q: '¿Cómo entro a un curso en línea?',
@@ -271,7 +249,7 @@ export const es = {
       },
       {
         q: '¿El instituto publica un catálogo de productos?',
-        a: 'Dice que ofrece productos naturales, pero no lista productos ni precios. La tienda de este sitio usa fichas de muestra, marcadas como tales.',
+        a: 'La tienda lista productos naturales para pedir por correo. La clínica confirma el pedido.',
       },
       {
         q: '¿Esto reemplaza una consulta médica?',
@@ -285,7 +263,7 @@ export const es = {
     eyebrow: 'Nota breve',
     h1: 'Privacidad',
     paragraphs: [
-      'Este sitio es estático. Pedir una cita, apartar una clase, escribir o consultar una muestra no guarda el formulario en un servidor del instituto: el mensaje se abre en WhatsApp o en su aplicación de correo, y usted decide si lo envía.',
+      'Este sitio es estático. Pedir una cita, apartar una clase, escribir o pedir un producto no guarda el formulario en un servidor del instituto: el mensaje se abre en su aplicación de correo, y usted decide si lo envía.',
       'Los números y correos de destino son los que el instituto publica: (832) 398-2539 y franiaparada@hotmail.com para la Dra. Frania Parada; (832) 888-1448 y trovanestor1@hotmail.com para el Dr. Néstor Lepe.',
       'El área de estudiantes usa el acceso con correo y contraseña que ya existía, mediante Supabase. Allí se crea la cuenta y, si hay una inscripción activa, se guarda el intento del cuestionario. Este sitio no vende datos ni usa publicidad.',
       'Los cursos en línea se abren en Sabionet, que tiene su propia cuenta y su propio pago. Esa plataforma no la opera esta página.',

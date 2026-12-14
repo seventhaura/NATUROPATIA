@@ -2,6 +2,7 @@
 import ReachForm from '../components/ReachForm.astro';
 import Base from '../layouts/Base.astro';
 import { doctors } from '../data/contact';
+import { fees } from '../data/fees';
 import { useCopy } from '../i18n';
 import { asset, type Locale } from '../lib/paths';
 
@@ -13,24 +14,35 @@ const t = useCopy(locale);
 <Base locale={locale} title={t.appointments.title} description={t.appointments.description}>
   <section class="wrap page-hero">
     <p class="eyebrow">{t.appointments.eyebrow}</p>
-    <h1>{t.appointments.h1}</h1>
+    <h1>{locale === 'es' ? <>Pedir una <em>cita</em></> : <>Request a <em>visit</em></>}</h1>
     <p class="lead">{t.appointments.lead}</p>
+    <p class="soon-note">{locale === 'es' ? 'WhatsApp: próximamente.' : 'WhatsApp: coming soon.'}</p>
   </section>
   <section class="section">
     <div class="wrap grid-2 appt-layout">
       <div>
-        <!-- TODO: appointment prices and durations are not published -->
-        <p class="placeholder"><strong>{locale === 'es' ? 'Sin tarifa publicada.' : 'No published fee.'}</strong> {t.appointments.priceNote}</p>
+        <!-- TODO-CLIENT-CONFIRM: visit prices and lengths are mid-market Houston estimates, not the clinic's published fees -->
+        <h2>{locale === 'es' ? 'Tiempo y tarifa' : 'Time and fee'}</h2>
+        <ul class="fee-list">
+          {fees.map((fee) => (
+            <li>
+              <span><strong>{fee.name[locale]}</strong><br /><span class="meta">{fee.minutes} min</span></span>
+              <b>${fee.usd}</b>
+            </li>
+          ))}
+        </ul>
         <div class="card" style="margin-top:1rem">
-          <h2>{locale === 'es' ? 'O llame ahora' : 'Or call now'}</h2>
-          <p><a href={`tel:${doctors.nestor.tel}`}>{doctors.nestor.name}<br />{doctors.nestor.phoneDisplay}</a></p>
-          <p><a href={`tel:${doctors.frania.tel}`}>{doctors.frania.name}<br />{doctors.frania.phoneDisplay}</a></p>
+          <h2>{locale === 'es' ? 'O llame' : 'Or call'}</h2>
+          <p><a href={`tel:${doctors.nestor.tel}`}>{doctors.nestor.name}</a><br />{doctors.nestor.phoneDisplay}</p>
+          <p><a href={`tel:${doctors.frania.tel}`}>{doctors.frania.name}</a><br />{doctors.frania.phoneDisplay}</p>
         </div>
-        <img src={asset('media/class-study.webp')} width="1400" height="1050" alt={t.galleryAlts[5]} loading="lazy" style="margin-top:1rem;border-radius:1.4rem 3rem" />
       </div>
       <div class="card appt-form">
         <ReachForm locale={locale} kind="cita" />
       </div>
+    </div>
+    <div class="wrap" style="margin-top:1.5rem">
+      <img src={asset('media/stock-stones.webp')} width="1400" height="933" alt={locale === 'es' ? 'Sesión de cuidado en un ambiente tranquilo' : 'A quiet care session'} loading="lazy" style="width:100%;height:280px;object-fit:cover;border-radius:140px" />
     </div>
   </section>
 </Base>

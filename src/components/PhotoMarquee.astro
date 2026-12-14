@@ -1,0 +1,26 @@
+---
+import { asset, type Locale } from '../lib/paths';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+
+const frames = [
+  { src: 'media/real-consulta.webp', altEs: 'Estudiantes practican una consulta con ventosas', altEn: 'Students practice a cupping consultation', shape: 'egg' },
+  { src: 'media/real-selfie.webp', altEs: 'Selfie de los doctores en el instituto', altEn: 'The doctors’ selfie at the institute', shape: 'pill' },
+  { src: 'media/real-ear.webp', altEs: 'Práctica de auriculoterapia entre estudiantes', altEn: 'Students practicing auriculotherapy', shape: 'egg' },
+  { src: 'media/real-iris.webp', altEs: 'Clase frente a una imagen del iris', altEn: 'Class in front of an iris image', shape: 'pill' },
+  { src: 'media/real-banner.webp', altEs: 'Salón del International Culture and Wellness Institute', altEn: 'Classroom of the International Culture and Wellness Institute', shape: 'egg' },
+  { src: 'media/real-anatomy.webp', altEs: 'Clase de anatomía en el instituto', altEn: 'Anatomy class at the institute', shape: 'pill' },
+];
+const loop = [...frames, ...frames];
+---
+
+<div class="marquee" aria-label={locale === 'es' ? 'Fotos del instituto' : 'Photos from the institute'}>
+  <div class="marquee-track">
+    {loop.map((frame) => (
+      <figure class:list={['frame', frame.shape]}>
+        <img src={asset(frame.src)} alt={locale === 'es' ? frame.altEs : frame.altEn} width="640" height="800" loading="lazy" />
+      </figure>
+    ))}
+  </div>
+</div>

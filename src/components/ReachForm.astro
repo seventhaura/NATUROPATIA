@@ -1,5 +1,7 @@
 ---
 import { doctors } from '../data/contact';
+import { feeLabel, fees } from '../data/fees';
+import { products } from '../data/products';
 import { useCopy } from '../i18n';
 import type { Locale } from '../lib/paths';
 
@@ -59,7 +61,8 @@ const en = locale === 'en';
         <div>
           <label for="service">{t.appointments.service}</label>
           <select id="service" name="service" required>
-            {t.appointments.services.map((service) => <option value={service}>{service}</option>)}
+            {fees.map((fee) => <option value={feeLabel(fee, locale)}>{feeLabel(fee, locale)}</option>)}
+            <option value={locale === 'es' ? 'Otro / lo comento en el mensaje' : 'Other / I will explain in the message'}>{locale === 'es' ? 'Otro / lo comento en el mensaje' : 'Other / I will explain in the message'}</option>
           </select>
         </div>
         <div class="grid-2">
@@ -97,7 +100,7 @@ const en = locale === 'en';
         <div>
           <label for="product">{t.shop.product}</label>
           <select id="product" name="product" required>
-            {t.shop.items.map((item) => <option value={item.name}>{item.name}</option>)}
+            {products.map((item) => <option value={`${item.name[locale]} · $${item.usd}`}>{item.name[locale]} · ${item.usd}</option>)}
           </select>
         </div>
         <div>

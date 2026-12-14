@@ -25,18 +25,13 @@ const t = useCopy(locale);
     <div class="wrap grid-2">
       <img src={asset('media/class-lecture.webp')} width="1400" height="840" alt={t.galleryAlts[1]} style="border-radius:1.5rem 3.5rem" />
       <div class="stack">
-        <!-- TODO: confirm the next in-person start date. Published notices conflict. -->
-        <article class="card placeholder">
-          <h2>{t.classesPage.datesTitle}</h2>
-          <p>{t.classesPage.dates}</p>
-          <p><a href={`tel:${doctors.nestor.tel}`}>{doctors.nestor.phoneDisplay}</a> · <a href={`tel:${doctors.frania.tel}`}>{doctors.frania.phoneDisplay}</a></p>
-        </article>
-        <!-- TODO: in-person tuition is not published -->
         <article class="card">
           <h2>{t.classesPage.priceTitle}</h2>
           <p>{t.classesPage.price}</p>
-          <p>{t.common.dallasNote}</p>
+          <p><a href={`tel:${doctors.nestor.tel}`}>{doctors.nestor.phoneDisplay}</a> · <a href={`tel:${doctors.frania.tel}`}>{doctors.frania.phoneDisplay}</a></p>
+          <p class="soon-note">{locale === 'es' ? 'WhatsApp: próximamente. La reserva sale por correo.' : 'WhatsApp: coming soon. Reservations go by email.'}</p>
         </article>
+        <img src={asset('media/stock-plants.webp')} width="1400" height="932" alt="" style="border-radius:120px 120px 24px 24px;height:220px;object-fit:cover;width:100%" />
       </div>
     </div>
   </section>

@@ -1,9 +1,10 @@
 ---
 import CourseCard from '../components/CourseCard.astro';
+import PhotoMarquee from '../components/PhotoMarquee.astro';
 import Base from '../layouts/Base.astro';
-import { doctors } from '../data/contact';
+import { doctors, nestorBio } from '../data/contact';
 import { courses } from '../data/courses';
-import { nestorBio } from '../data/contact';
+import { profiles } from '../data/people';
 import { subjects } from '../data/curriculum';
 import { useCopy } from '../i18n';
 import { asset, pageHref, type Locale } from '../lib/paths';
@@ -16,9 +17,11 @@ const featured = [courses[0], courses[1], courses[2]];
 
 <Base locale={locale} title={t.home.title} description={t.home.description}>
   <section class="wrap hero">
-    <div class="reveal">
+    <div>
       <p class="eyebrow">{t.home.eyebrow}</p>
-      <h1>{t.home.h1}</h1>
+      <h1>
+        {locale === 'es' ? <>Un lugar para formar <em>naturópatas</em> holísticos</> : <>A place to train <em>holistic</em> naturopaths</>}
+      </h1>
       <p class="lead">{t.home.lead}</p>
       <div class="hero-actions">
         <a class="btn btn-gold" href={pageHref(locale, 'citas')}>{t.cta.book}</a>
@@ -29,19 +32,12 @@ const featured = [courses[0], courses[1], courses[2]];
         <a href={`tel:${doctors.nestor.tel}`}>{doctors.nestor.name} · {doctors.nestor.phoneDisplay}</a>
       </div>
     </div>
-    <div class="hero-media reveal">
-      <svg class="blob" viewBox="0 0 200 200" aria-hidden="true">
-        <path fill="currentColor" d="M44.6,-64.2C57.4,-55.4,67.2,-42.2,73.4,-27.4C79.6,-12.6,82.2,3.8,78.4,18.6C74.6,33.4,64.4,46.6,51.6,56.4C38.8,66.2,23.4,72.6,7.2,74.8C-9,77,-26,75,-39.8,67.2C-53.6,59.4,-64.2,45.8,-70.2,30.4C-76.2,15,-77.6,-2.2,-73.2,-17.8C-68.8,-33.4,-58.6,-47.4,-45.6,-56.2C-32.6,-65,-16.3,-68.6,-0.2,-68.3C15.9,-68,31.8,-73,44.6,-64.2Z" transform="translate(100 100)" />
-      </svg>
-      <img
-        src={asset('media/hero-group.webp')}
-        width="1600"
-        height="1200"
-        alt={t.home.photoAlt}
-        fetchpriority="high"
-      />
+    <div class="hero-media">
+      <img class="hero-photo" src={asset('media/stock-hero.webp')} width="1400" height="934" alt={locale === 'es' ? 'Práctica tranquila de bienestar' : 'A quiet wellness practice'} fetchpriority="high" />
+      <img class="hero-float" src={asset('media/real-selfie.webp')} width="900" height="675" alt={locale === 'es' ? 'Selfie de los doctores en el instituto' : 'The doctors’ selfie at the institute'} />
     </div>
   </section>
+  <PhotoMarquee locale={locale} />
 
   <section class="section">
     <div class="wrap">
@@ -76,7 +72,10 @@ const featured = [courses[0], courses[1], courses[2]];
             <div class="avatar" aria-hidden="true">NL</div>
             <div>
               <h3>{doctors.nestor.name}</h3>
-              <p class="meta">{t.home.nestorRole}</p>
+              <p class="meta">{profiles.nestor.role[locale]}</p>
+              <!-- TODO-CLIENT-CONFIRM: invented biography for Dr. Néstor Lepe -->
+              <p>{profiles.nestor.bio[locale]}</p>
+              <p class="meta">{t.about.bioLabel}</p>
               <p>{nestorBio[locale]}</p>
               <a href={pageHref(locale, 'credenciales')}>{t.nav.credentials}</a>
             </div>
@@ -85,9 +84,9 @@ const featured = [courses[0], courses[1], courses[2]];
             <div class="avatar" aria-hidden="true">FP</div>
             <div>
               <h3>{doctors.frania.name}</h3>
-              <p class="meta">{t.home.franiaRole}</p>
-              <!-- TODO: biography for Dra. Frania Parada is not published -->
-              <p class="placeholder"><strong>{t.common.soon}.</strong> {t.home.franiaMissing}</p>
+              <p class="meta">{profiles.frania.role[locale]}</p>
+              <!-- TODO-CLIENT-CONFIRM: invented biography for Dra. Frania Parada -->
+              <p>{profiles.frania.bio[locale]}</p>
             </div>
           </article>
         </div>
@@ -130,12 +129,12 @@ const featured = [courses[0], courses[1], courses[2]];
         </div>
       </div>
       <img
-        src={asset('media/class-banner.webp')}
-        width="1600"
-        height="900"
-        alt={t.about.photoAlt}
+        src={asset('media/stock-plants.webp')}
+        width="1400"
+        height="932"
+        alt={locale === 'es' ? 'Plantas en un interior luminoso' : 'Plants in a bright room'}
         loading="lazy"
-        style="border-radius:1.4rem 3.2rem 1.4rem 2.2rem"
+        style="border-radius:140px 140px 28px 28px; width:100%; height:320px; object-fit:cover"
       />
     </div>
   </section>

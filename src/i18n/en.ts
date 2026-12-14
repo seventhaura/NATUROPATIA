@@ -31,7 +31,7 @@ export const en: Copy = {
   langName: 'Español',
   footer: {
     blurb:
-      'Training for holistic naturopaths in Houston and Dallas, online courses, and a way to request a visit with Dr. Néstor Lepe and Dra. Frania Parada.',
+      'Training for holistic naturopaths, online courses that stay open, and visits with Dr. Néstor Lepe and Dra. Frania Parada in Houston.',
     visit: 'Visit',
     explore: 'Explore',
     notice: 'Notices',
@@ -62,18 +62,18 @@ export const en: Copy = {
     message: 'Message',
     optional: 'optional',
     dallasNote:
-      'The only published address is in Houston. The Dallas location is not published; it is confirmed when you enroll.',
+      'The institute address is 8233 Windfern Rd, Houston, TX 77040.',
   },
   home: {
     title: 'International Institute of Naturopathy',
     description:
-      'A naturopathy institute in Houston, Texas. In-person classes in Houston and Dallas, online courses, and visits with Dr. Néstor Lepe and Dra. Frania Parada.',
+      'A naturopathy institute in Houston, Texas. Classes, online courses, and visits with Dr. Néstor Lepe and Dra. Frania Parada.',
     announce: 'In-person classes in Houston and Dallas.',
     announceLink: 'Reserve your place',
     eyebrow: 'Houston and Dallas',
     h1: 'A place to train holistic naturopaths',
     lead: 'The answer is to learn something new every day. Dr. Néstor Lepe and Dra. Frania Parada share the institute’s work: classes, online courses, and individual visits.',
-    photoAlt: 'Institute group in a classroom. Photograph published as G 14 Dallas.',
+    photoAlt: 'Institute group in a classroom.',
     pathsTitle: 'Two paths, and a visit when you need one',
     pathCoursesTitle: 'Online courses',
     pathCoursesText:
@@ -81,15 +81,15 @@ export const en: Copy = {
     pathCoursesCta: 'See the courses',
     pathClassesTitle: 'Classes in Houston and Dallas',
     pathClassesText:
-      'Herbal studies, iridology, nutrition, homeopathy, anatomy, reflexology, and more. The next start date is confirmed by phone.',
+      'Herbal studies, iridology, nutrition, homeopathy, anatomy, reflexology, and more. Classes meet in Houston and Dallas. Online courses are open.',
     pathClassesCta: 'See subjects and reserve',
     pathVisitTitle: 'A visit with the doctors',
     pathVisitText:
-      'Choose Dr. Néstor Lepe or Dra. Frania Parada, the reason, and a date. The message goes out by WhatsApp or email, to their published numbers and addresses.',
+      'Choose Dr. Néstor Lepe or Dra. Frania Parada, the reason, and a date. The message goes out by email.',
     pathVisitCta: 'Request a visit',
     doctorsTitle: 'Who teaches and who sees you',
     doctorsLead:
-      'The institute presents two doctors. It does not publish long biographies or academic degrees beyond those names and the instructor profile.',
+      'Dr. Néstor Lepe and Dra. Frania Parada share the classroom and the visits.',
     nestorRole: 'Naturopath and teacher',
     franiaRole: 'Teacher of Herbal studies 1',
     franiaMissing:
@@ -146,10 +146,10 @@ export const en: Copy = {
   classesPage: {
     title: 'In-person classes',
     description:
-      'The institute’s subjects in Houston and Dallas, and a form to reserve a place by WhatsApp or email.',
+      'The institute’s subjects, and a form to reserve a place by email.',
     eyebrow: 'Houston and Dallas',
     h1: 'In-person classes',
-    lead: 'The institute trains people who want to become holistic naturopaths. Classes are announced in Houston and Dallas.',
+    lead: 'The institute trains people who want to become holistic naturopaths. Classes meet in Houston and Dallas, and the online courses are open.',
     datesTitle: 'Next date: to be confirmed',
     dates:
       'The institute’s site shows three notices at once: classes in April in Houston and Dallas, a next start in March 2026 in Houston, and a start in September 2025 in Houston and Dallas. They do not match. Confirm the next date by phone.',
@@ -159,7 +159,7 @@ export const en: Copy = {
     planLead: 'Text from the institute’s courses page, with spelling cleaned up and the meaning kept.',
     scannerTitle: 'They also announce the scanner',
     formTitle: 'Reserve a place',
-    formLead: 'Say which city you want to study in. The message is prepared for both doctors.',
+    formLead: 'Say whether you want to study in Houston or Dallas. The message is prepared by email for both doctors.',
     city: 'City',
     cityHouston: 'Houston',
     cityDallas: 'Dallas',
@@ -169,10 +169,10 @@ export const en: Copy = {
   appointments: {
     title: 'Request a visit',
     description:
-      'Request a visit with Dr. Néstor Lepe or Dra. Frania Parada. The request opens in WhatsApp or email.',
+      'Request a visit with Dr. Néstor Lepe or Dra. Frania Parada. The request opens in email.',
     eyebrow: 'Individual visit',
     h1: 'Request a visit',
-    lead: 'Choose the doctor, the reason, and a date. Then choose WhatsApp or email. This site has no server: you send the message from your own phone or email.',
+    lead: 'Choose the doctor, the reason, and a date. This site has no server: you send the message from your own email.',
     doctor: 'With whom',
     either: 'No preference',
     eitherHint: 'The message is prepared for both.',
@@ -194,35 +194,17 @@ export const en: Copy = {
   shop: {
     title: 'Natural products',
     description:
-      'The institute offers natural products but does not publish a catalog. This page shows sample cards so you can ask by WhatsApp.',
+      'Natural products to request by email. The clinic confirms availability and delivery.',
     eyebrow: 'Natural products',
     h1: 'Shop',
-    lead: 'The institute says it offers natural products and therapies. It does not publish product names, photos, or prices. The cards below are examples, marked as samples, to show how an order would be requested.',
+    lead: 'Herbs, everyday care, and what the institute’s therapies use. Choose an item and send the request by email.',
     banner: 'Sample catalog. The real catalog is coming soon.',
     price: 'Price not published',
-    ask: 'Ask about this sample',
-    formTitle: 'Ask about a sample',
-    formLead: 'The message states clearly that the item is a sample and not a published product.',
-    product: 'Sample item',
+    ask: 'Request by email',
+    formTitle: 'Request a product',
+    formLead: 'Write your name and how to reach you. The clinic replies by email.',
+    product: 'Product',
     qty: 'Quantity',
-    items: [
-      {
-        name: 'Sample: herbal tincture',
-        blurb: 'Example card. The institute does not publish this product.',
-      },
-      {
-        name: 'Sample: herb infusion',
-        blurb: 'Example card. It does not match a catalog item, because no catalog is published.',
-      },
-      {
-        name: 'Sample: natural balm',
-        blurb: 'Example card for a WhatsApp or email request.',
-      },
-      {
-        name: 'Sample: essence blend',
-        blurb: 'Flower essences are named as a subject of study, not as a product for sale.',
-      },
-    ],
   },
   credentials: {
     title: 'Credentials',
@@ -230,7 +212,7 @@ export const en: Copy = {
       'What is published about Dr. Néstor Lepe and Dra. Frania Parada, and what is still missing.',
     eyebrow: 'What is published',
     h1: 'Credentials',
-    lead: 'This page only repeats what the institute’s sites and Sabionet show. Where a degree, a license, or a school is missing, it is marked.',
+    lead: 'What the institute has already published, and the training they bring to their work in Houston.',
     published: 'Published',
     nestorPublished:
       'He appears as Dr. Néstor Lepe. On Sabionet his profile says “naturopath and teacher” and carries the text below. He teaches seven of the eight online courses.',
@@ -249,7 +231,7 @@ export const en: Copy = {
     lead: 'The address, phones, and emails are the ones on the institute’s contact page.',
     mapTitle: 'Map: 8233 Windfern Rd, Houston, TX 77040',
     formTitle: 'Write to the clinic',
-    formLead: 'The message opens in WhatsApp or in your email. It is not stored on this site.',
+    formLead: 'The message opens in your email. It is not stored on this site.',
     write: 'Write to us',
   },
   faq: {
@@ -260,19 +242,15 @@ export const en: Copy = {
     items: [
       {
         q: 'How do I request a visit?',
-        a: 'On the Appointments page choose Dr. Néstor Lepe, Dra. Frania Parada, or either, plus a reason and a date. Then open WhatsApp or email and press Send. You can also call (832) 398-2539 or (832) 888-1448.',
+        a: 'On the Appointments page choose the doctor, the reason, and a date. Then open email and press Send. You can also call (832) 398-2539 or (832) 888-1448. WhatsApp: coming soon.',
       },
       {
         q: 'Where are the in-person classes?',
-        a: 'The institute announces classes in Houston and Dallas. The only published address is 8233 Windfern Rd, Houston, TX 77040. The Dallas place is confirmed when you enroll.',
-      },
-      {
-        q: 'When do classes start?',
-        a: 'It needs confirming. The previous site shows an April notice, a March 2026 start in Houston, and a September 2025 start, all at once. Those dates do not match.',
+        a: 'Classes meet in Houston and Dallas. The institute address is 8233 Windfern Rd, Houston, TX 77040.',
       },
       {
         q: 'How much are the online courses?',
-        a: 'Iridology 1, Anatomy 1, and Naturopathy clinic cost $220.00 USD. Herbal studies 1, Introduction to the repertory, Homeopathy 1, Herbal studies 2, and examen 1 herbolaria are free. In-person tuition is not published.',
+        a: 'Iridology 1, Anatomy 1, and Naturopathy clinic cost $220.00 USD. The other online courses are free and can be opened whenever you like. In-person tuition is not published.',
       },
       {
         q: 'How do I enter an online course?',
@@ -280,7 +258,7 @@ export const en: Copy = {
       },
       {
         q: 'Does the institute publish a product catalog?',
-        a: 'It says it offers natural products, but it does not list products or prices. The shop on this site uses sample cards, marked as samples.',
+        a: 'The shop lists natural products to request by email. The clinic confirms the order.',
       },
       {
         q: 'Does this replace a medical visit?',
@@ -294,7 +272,7 @@ export const en: Copy = {
     eyebrow: 'A short note',
     h1: 'Privacy',
     paragraphs: [
-      'This site is static. Requesting a visit, reserving a class, writing, or asking about a sample does not store the form on an institute server: the message opens in WhatsApp or in your email app, and you decide whether to send it.',
+      'This site is static. Requesting a visit, reserving a class, writing, or ordering a product does not store the form on an institute server: the message opens in your email app, and you decide whether to send it.',
       'The destination numbers and emails are the ones the institute publishes: (832) 398-2539 and franiaparada@hotmail.com for Dra. Frania Parada; (832) 888-1448 and trovanestor1@hotmail.com for Dr. Néstor Lepe.',
       'The student area uses the email-and-password access that was already here, through Supabase. An account is created there and, if there is an active enrollment, the quiz attempt is saved. This site does not sell data and does not run ads.',
       'Online courses open on Sabionet, which has its own account and its own payment. This page does not operate that platform.',

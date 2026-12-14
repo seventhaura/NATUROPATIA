@@ -23,7 +23,7 @@ const t = useCopy(locale);
           <h2>{t.common.address}</h2>
           <p>{address.full}</p>
           <p><a href={address.mapsLink} rel="noopener noreferrer">{locale === 'es' ? 'Abrir el mapa' : 'Open the map'}</a></p>
-          <p>{t.common.dallasNote}</p>
+          <p class="soon-note">{locale === 'es' ? 'WhatsApp: próximamente.' : 'WhatsApp: coming soon.'}</p>
         </article>
         <article class="card">
           <h2>{t.common.phones}</h2>

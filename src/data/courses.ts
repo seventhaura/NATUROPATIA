@@ -75,8 +75,8 @@ export const courses: Course[] = [
       en: 'This class is for anyone who wants to use herbs in a professional way, based on the components of each herb. The student will be able to recommend an herb depending on the health situation.',
     },
     note: {
-      es: 'En Sabionet el curso está marcado como gratis. La ficha también guarda un precio de $220 que no aplica mientras siga gratis, y muestra cierre el 31 de diciembre de 2025.',
-      en: 'On Sabionet this course is marked free. The listing also stores a $220 price that does not apply while it stays free, and it shows an end date of December 31, 2025.',
+      es: 'En Sabionet el curso está marcado como gratis y se puede abrir cuando usted quiera. La ficha también guarda un precio de $220 que no aplica mientras siga gratis.',
+      en: 'On Sabionet this course is marked free and can be opened whenever you like. The listing also stores a $220 price that does not apply while it stays free.',
     },
     image: 'media/promo-herbs.webp',
     imageAlt: {

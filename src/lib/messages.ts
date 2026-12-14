@@ -38,10 +38,6 @@ function mailto(emails: string[], subject: string, body: string) {
   return `mailto:${emails.join(',')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-function wa(phone: string, body: string) {
-  return `https://wa.me/${phone}?text=${encodeURIComponent(body)}`;
-}
-
 export function buildPayload(lang: ReachLang, kind: string, raw: Fields): ReachPayload {
   const en = lang === 'en';
   const name = text(raw.name);
@@ -73,13 +69,9 @@ export function buildPayload(lang: ReachLang, kind: string, raw: Fields): ReachP
     lines.push(`${en ? 'City' : 'Ciudad'}: ${text(raw.city)}`);
     lines.push(`${en ? 'Interest' : 'Interés'}: ${text(raw.interest)}`);
   } else if (kind === 'pedido') {
-    subject = en ? `Sample product inquiry — ${name}` : `Consulta de producto de muestra — ${name}`;
+    subject = en ? `Product request — ${name}` : `Pedido de producto — ${name}`;
     lines.push(en ? `Hello, I am ${name}.` : `Hola, soy ${name}.`);
-    lines.push(
-      en
-        ? `I am asking about this SAMPLE item (it is not a published product): ${text(raw.product)}`
-        : `Consulto por este artículo de MUESTRA (no es un producto publicado): ${text(raw.product)}`,
-    );
+    lines.push(`${en ? 'Product' : 'Producto'}: ${text(raw.product)}`);
     lines.push(`${en ? 'Quantity' : 'Cantidad'}: ${text(raw.qty) || '1'}`);
   } else {
     subject = en ? `Message from the website — ${name}` : `Mensaje del sitio — ${name}`;
@@ -91,8 +83,8 @@ export function buildPayload(lang: ReachLang, kind: string, raw: Fields): ReachP
   if (message) lines.push(`${en ? 'Note' : 'Nota'}: ${message}`);
   lines.push(
     en
-      ? 'Sent from the institute website. Nothing is delivered until I press Send in WhatsApp or in my email app.'
-      : 'Enviado desde el sitio del instituto. No llega a la clínica hasta que yo pulse Enviar en WhatsApp o en el correo.',
+      ? 'Sent from the institute website. Nothing is delivered until I press Send in my email app.'
+      : 'Enviado desde el sitio del instituto. No llega a la clínica hasta que yo pulse Enviar en el correo.',
   );
 
   const body = lines.join('\n');
@@ -100,21 +92,16 @@ export function buildPayload(lang: ReachLang, kind: string, raw: Fields): ReachP
     .map((id) => `${doctors[id].name} · ${doctors[id].phoneDisplay} · ${doctors[id].email}`)
     .join('\n');
 
-  const title = en ? 'Your message is ready' : 'Su mensaje está listo';
+  const title = en ? 'Your email is ready' : 'Su correo está listo';
   const explain = en
-    ? `Nothing has been sent yet. Press one of the buttons and then press Send in that app.\n\nIt will go to:\n${dest}\n\nWhatsApp opens a chat to the published phone number. If that number does not use WhatsApp, use email.`
-    : `Todavía no se ha enviado nada. Pulse un botón y después pulse Enviar en esa aplicación.\n\nLlegará a:\n${dest}\n\nWhatsApp abre un chat al número publicado. Si ese número no tiene WhatsApp, use el correo.`;
+    ? `Nothing has been sent yet. Open email, then press Send.\n\nIt will go to:\n${dest}\n\nWhatsApp: coming soon. The number is not on the site yet, so this request uses email.`
+    : `Todavía no se ha enviado nada. Abra el correo y pulse Enviar.\n\nLlegará a:\n${dest}\n\nWhatsApp: próximamente. El número todavía no está en el sitio, así que esta solicitud sale por correo.`;
 
-  const links: ReachLink[] = people.map((id) => ({
-    href: wa(doctors[id].wa, body),
-    label: en ? `Open WhatsApp · ${doctors[id].name}` : `Abrir WhatsApp · ${doctors[id].name}`,
-    style: 'btn-wa',
-  }));
-  links.push({
+  const links: ReachLink[] = [{
     href: mailto(emails, subject, body),
     label: en ? 'Open email' : 'Abrir correo',
     style: 'btn-line',
-  });
+  }];
 
   return { title, explain, body, links };
 }
