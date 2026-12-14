@@ -20,17 +20,16 @@ const featured = [courses[0], courses[1], courses[2]];
     <picture class="hero-bg">
       <source
         type="image/avif"
-        srcset={`${asset('media/sun-bg-1280.avif')} 1280w, ${asset('media/sun-bg-1920.avif')} 1920w`}
+        srcset={`${asset('media/dew-bg-1280.avif')} 1280w, ${asset('media/dew-bg-1920.avif')} 1920w`}
         sizes="100vw"
       />
       <source
         type="image/webp"
-        srcset={`${asset('media/sun-bg-1280.webp')} 1280w, ${asset('media/sun-bg-1920.webp')} 1920w`}
+        srcset={`${asset('media/dew-bg-1280.webp')} 1280w, ${asset('media/dew-bg-1920.webp')} 1920w`}
         sizes="100vw"
       />
-      <img src={asset('media/sun-bg-1920.webp')} width="1920" height="1080" alt="" fetchpriority="high" />
+      <img src={asset('media/dew-bg-1920.webp')} width="1920" height="1080" alt="" fetchpriority="high" />
     </picture>
-    <div class="hero-warm" aria-hidden="true"></div>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="wrap hero">
       <div class="hero-glass">
@@ -40,8 +39,8 @@ const featured = [courses[0], courses[1], courses[2]];
         </h1>
         <p class="lead">{t.home.lead}</p>
         <div class="hero-actions">
-          <a class="btn btn-gold" href={pageHref(locale, 'citas')}>{t.cta.book}</a>
-          <a class="btn btn-glass" href={pageHref(locale, 'cursos')}>{t.cta.courses}</a>
+          <a class="btn btn-soft" href={pageHref(locale, 'citas')}>{t.cta.book}</a>
+          <a class="btn btn-green" href={pageHref(locale, 'cursos')}>{t.cta.courses}</a>
         </div>
         <div class="hero-phones">
           <a href={`tel:${doctors.frania.tel}`}>{doctors.frania.name} · {doctors.frania.phoneDisplay}</a>
