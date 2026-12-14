@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { useCopy } from '../i18n';
+import { pageHref, type Locale } from '../lib/paths';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useCopy(locale);
+---
+
+<Base locale={locale} title={t.notFound.title} description={t.notFound.description} noindex>
+  <section class="wrap page-hero">
+    <h1>{t.notFound.h1}</h1>
+    <p class="lead">{t.notFound.lead}</p>
+    <div class="actions">
+      <a class="btn btn-green" href={pageHref(locale)}>{t.common.backHome}</a>
+      <a class="btn btn-gold" href={pageHref(locale, 'citas')}>{t.cta.book}</a>
+      <a class="btn btn-line" href={pageHref(locale, 'cursos')}>{t.cta.courses}</a>
+    </div>
+  </section>
+</Base>

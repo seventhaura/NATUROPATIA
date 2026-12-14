@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import { doctors, nestorBio } from '../data/contact';
+import { useCopy } from '../i18n';
+import { asset, pageHref, type Locale } from '../lib/paths';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useCopy(locale);
+const photos = [
+  ['media/class-iridology.webp', 1400, 788],
+  ['media/class-lecture.webp', 1400, 840],
+  ['media/class-certificates.webp', 1400, 1050],
+  ['media/class-chart.webp', 1400, 1050],
+  ['media/class-anatomy.webp', 1400, 1050],
+  ['media/class-study.webp', 1400, 1050],
+] as const;
+---
+
+<Base locale={locale} title={t.about.title} description={t.about.description}>
+  <section class="wrap page-hero">
+    <p class="eyebrow">{t.about.eyebrow}</p>
+    <h1>{t.about.h1}</h1>
+    <p class="lead">{t.about.lead}</p>
+  </section>
+  <section class="section">
+    <div class="wrap grid-2">
+      <img src={asset('media/class-banner.webp')} width="1600" height="900" alt={t.about.photoAlt} style="border-radius:1.6rem 4rem 1.6rem 2.4rem" />
+      <div class="prose">
+        <h2>{t.about.missionTitle}</h2>
+        <p>{t.about.mission}</p>
+        <h2>{t.about.philosophyTitle}</h2>
+        <p>{t.about.philosophy}</p>
+      </div>
+    </div>
+  </section>
+  <section class="section section-moss">
+    <div class="wrap prose">
+      <h2>{t.about.holisticTitle}</h2>
+      <p>{t.about.holistic}</p>
+      <h2>{t.about.whyTitle}</h2>
+      <p>{t.about.why}</p>
+      <div class="actions">
+        <a class="btn btn-gold" href={pageHref(locale, 'citas')}>{t.cta.book}</a>
+        <a class="btn btn-green" href={pageHref(locale, 'clases')}>{t.nav.classes}</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <h2>{t.about.peopleTitle}</h2>
+      <div class="grid-2">
+        <article class="card">
+          <h3>{doctors.nestor.name}</h3>
+          <p class="meta">{t.about.bioLabel}</p>
+          <p>{nestorBio[locale]}</p>
+          <p><a href={`tel:${doctors.nestor.tel}`}>{doctors.nestor.phoneDisplay}</a> · <a href={`mailto:${doctors.nestor.email}`}>{doctors.nestor.email}</a></p>
+        </article>
+        <article class="card">
+          <h3>{doctors.frania.name}</h3>
+          <p>{t.home.franiaRole}. <a href={`tel:${doctors.frania.tel}`}>{doctors.frania.phoneDisplay}</a> · <a href={`mailto:${doctors.frania.email}`}>{doctors.frania.email}</a></p>
+          <!-- TODO: biography for Dra. Frania Parada is not published -->
+          <p class="placeholder"><strong>{t.common.soon}.</strong> {t.home.franiaMissing}</p>
+        </article>
+      </div>
+      <p><a href={pageHref(locale, 'credenciales')}>{t.nav.credentials}</a></p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <h2>{t.about.galleryTitle}</h2>
+      <p>{t.about.galleryLead}</p>
+      <ul class="gallery">
+        {photos.map(([src, w, h], index) => (
+          <li><img src={asset(src)} width={w} height={h} alt={t.galleryAlts[index]} loading="lazy" /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

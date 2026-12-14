@@ -1,0 +1,48 @@
+---
+import { doctors } from '../data/contact';
+import { courseUrl, type Course } from '../data/courses';
+import { useCopy } from '../i18n';
+import { asset, type Locale } from '../lib/paths';
+
+interface Props {
+  course: Course;
+  locale: Locale;
+}
+const { course, locale } = Astro.props;
+const t = useCopy(locale);
+const teacher = doctors[course.instructor];
+---
+
+<article class="card course-card">
+  {course.image ? (
+    <img src={asset(course.image)} width="1200" height="770" alt={course.imageAlt?.[locale] || ''} />
+  ) : (
+    <div class="cover" aria-hidden="true">{course.title[locale]}</div>
+  )}
+  <div>
+    <span class="price">{course.price[locale]}</span>
+    <h3>{course.title[locale]}</h3>
+    <p class="meta">{t.common.instructor}: {teacher.name}</p>
+    <p class="meta">
+      {course.modules} {locale === 'es' ? (course.modules === 1 ? 'módulo' : 'módulos') : (course.modules === 1 ? 'module' : 'modules')}
+      · {course.lessons} {locale === 'es' ? (course.lessons === 1 ? 'lección' : 'lecciones') : (course.lessons === 1 ? 'lesson' : 'lessons')}
+      {course.duration ? ` · ${course.duration}` : ''}
+    </p>
+    <p>{course.description[locale]}</p>
+    {course.note && <p class="meta">{course.note[locale]}</p>}
+  </div>
+  {course.outline.length > 0 && (
+    <details>
+      <summary>{t.common.outline}</summary>
+      {course.outline.map((mod) => (
+        <div>
+          <strong>{mod.title}</strong>
+          <ul>
+            {mod.lessons.map((lesson) => <li>{lesson}</li>)}
+          </ul>
+        </div>
+      ))}
+    </details>
+  )}
+  <a class="btn btn-green" href={courseUrl(course.platformName)} rel="noopener noreferrer">{t.common.openCourse}</a>
+</article>

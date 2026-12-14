@@ -1,0 +1,201 @@
+---
+import { doctors } from '../data/contact';
+import { useCopy } from '../i18n';
+import type { Locale } from '../lib/paths';
+
+interface Props {
+  locale: Locale;
+  kind: 'cita' | 'clase' | 'contacto' | 'pedido';
+}
+const { locale, kind } = Astro.props;
+const t = useCopy(locale);
+const en = locale === 'en';
+---
+
+<div class="reach" data-reach-root>
+  <form class="stack" data-kind={kind} novalidate={false}>
+    {kind === 'cita' && (
+      <fieldset>
+        <legend>{t.appointments.doctor}</legend>
+        <div class="choice-grid cols">
+          <label class="choice">
+            <input type="radio" name="doctor" value="nestor" required checked />
+            <span><strong>{doctors.nestor.name}</strong><span>{doctors.nestor.phoneDisplay}</span></span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="doctor" value="frania" />
+            <span><strong>{doctors.frania.name}</strong><span>{doctors.frania.phoneDisplay}</span></span>
+          </label>
+          <label class="choice span-2">
+            <input type="radio" name="doctor" value="either" />
+            <span><strong>{t.appointments.either}</strong><span>{t.appointments.eitherHint}</span></span>
+          </label>
+        </div>
+      </fieldset>
+    )}
+
+    {kind === 'contacto' && (
+      <fieldset>
+        <legend>{t.appointments.doctor}</legend>
+        <div class="choice-grid cols">
+          <label class="choice">
+            <input type="radio" name="doctor" value="either" required checked />
+            <span><strong>{t.appointments.either}</strong><span>{t.appointments.eitherHint}</span></span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="doctor" value="nestor" />
+            <span><strong>{doctors.nestor.name}</strong><span>{doctors.nestor.phoneDisplay}</span></span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="doctor" value="frania" />
+            <span><strong>{doctors.frania.name}</strong><span>{doctors.frania.phoneDisplay}</span></span>
+          </label>
+        </div>
+      </fieldset>
+    )}
+
+    {kind === 'cita' && (
+      <>
+        <div>
+          <label for="service">{t.appointments.service}</label>
+          <select id="service" name="service" required>
+            {t.appointments.services.map((service) => <option value={service}>{service}</option>)}
+          </select>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="date">{t.appointments.date}</label>
+            <input id="date" name="date" type="date" required />
+          </div>
+          <div>
+            <label for="time">{t.appointments.time}</label>
+            <input id="time" name="time" type="time" />
+          </div>
+        </div>
+      </>
+    )}
+
+    {kind === 'clase' && (
+      <>
+        <div>
+          <label for="city">{t.classesPage.city}</label>
+          <select id="city" name="city" required>
+            <option value={t.classesPage.cityHouston}>{t.classesPage.cityHouston}</option>
+            <option value={t.classesPage.cityDallas}>{t.classesPage.cityDallas}</option>
+            <option value={t.classesPage.cityEither}>{t.classesPage.cityEither}</option>
+          </select>
+        </div>
+        <div>
+          <label for="interest">{t.classesPage.interest}</label>
+          <input id="interest" name="interest" required />
+        </div>
+      </>
+    )}
+
+    {kind === 'pedido' && (
+      <>
+        <div>
+          <label for="product">{t.shop.product}</label>
+          <select id="product" name="product" required>
+            {t.shop.items.map((item) => <option value={item.name}>{item.name}</option>)}
+          </select>
+        </div>
+        <div>
+          <label for="qty">{t.shop.qty}</label>
+          <input id="qty" name="qty" type="number" min="1" value="1" />
+        </div>
+      </>
+    )}
+
+    <div>
+      <label for={`${kind}-name`}>{t.common.name}</label>
+      <input id={`${kind}-name`} name="name" autocomplete="name" required />
+    </div>
+    <div>
+      <label for={`${kind}-phone`}>{t.common.phone}</label>
+      <input id={`${kind}-phone`} name="phone" type="tel" autocomplete="tel" required />
+    </div>
+    <div>
+      <label for={`${kind}-email`}>{t.common.email} {kind === 'pedido' ? `(${t.common.optional})` : ''}</label>
+      <input id={`${kind}-email`} name="email" type="email" autocomplete="email" required={kind !== 'pedido'} />
+    </div>
+    <div>
+      <label for={`${kind}-message`}>{t.common.message} ({t.common.optional})</label>
+      <textarea id={`${kind}-message`} name="message"></textarea>
+    </div>
+    <button class="btn btn-green" type="submit">{t.common.prepare}</button>
+  </form>
+
+  <div class="reach-result" data-reach-result hidden tabindex="-1">
+    <h3 data-reach-title></h3>
+    <p data-reach-explain style="white-space: pre-wrap;"></p>
+    <pre data-reach-body></pre>
+    <div class="reach-actions" data-reach-actions></div>
+    <button class="btn btn-line" type="button" data-reach-edit>{t.common.edit}</button>
+  </div>
+</div>
+
+<script>
+  import { buildPayload } from '../lib/messages';
+
+  function bind(root: HTMLElement) {
+    const form = root.querySelector<HTMLFormElement>('form');
+    const result = root.querySelector<HTMLElement>('[data-reach-result]');
+    if (!form || !result || form.dataset.bound === '1') return;
+    form.dataset.bound = '1';
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
+      const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      const payload = buildPayload(lang, form.dataset.kind || 'contacto', data);
+      const title = result.querySelector('[data-reach-title]');
+      const explain = result.querySelector('[data-reach-explain]');
+      const body = result.querySelector('[data-reach-body]');
+      const actions = result.querySelector('[data-reach-actions]');
+      if (title) title.textContent = payload.title;
+      if (explain) explain.textContent = payload.explain;
+      if (body) body.textContent = payload.body;
+      if (actions) {
+        actions.replaceChildren();
+        for (const link of payload.links) {
+          const anchor = document.createElement('a');
+          anchor.href = link.href;
+          anchor.target = '_blank';
+          anchor.rel = 'noopener noreferrer';
+          anchor.className = `btn ${link.style}`;
+          anchor.textContent = link.label;
+          actions.appendChild(anchor);
+        }
+      }
+      form.hidden = true;
+      result.hidden = false;
+      result.focus();
+    });
+
+    result.querySelector('[data-reach-edit]')?.addEventListener('click', () => {
+      result.hidden = true;
+      form.hidden = false;
+      form.querySelector<HTMLElement>('input, select, textarea')?.focus();
+    });
+  }
+
+  function boot() {
+    document.querySelectorAll<HTMLElement>('[data-reach-root]').forEach(bind);
+  }
+
+  document.addEventListener('click', (event) => {
+    const button = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-pick-product]');
+    if (!button) return;
+    const select = document.querySelector<HTMLSelectElement>('form[data-kind="pedido"] [name="product"]');
+    const form = select?.closest('form');
+    if (!select || !form) return;
+    select.value = button.dataset.pickProduct || select.value;
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    form.querySelector<HTMLElement>('[name="name"]')?.focus();
+  });
+
+  boot();
+  document.addEventListener('astro:page-load', boot);
+</script>

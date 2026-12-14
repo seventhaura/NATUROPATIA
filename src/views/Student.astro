@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import { quizQuestions } from '../data/quiz';
+import { useCopy } from '../i18n';
+import { asset, pageHref, type Locale } from '../lib/paths';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useCopy(locale);
+const studentConfig = {
+  signIn: t.student.signIn,
+  signUp: t.student.signUp,
+  enter: t.student.enter,
+  register: t.student.register,
+  noAccount: t.student.noAccount,
+  hasAccount: t.student.hasAccount,
+  create: t.student.create,
+  goSignIn: t.student.goSignIn,
+  created: t.student.created,
+  missingLibrary: t.student.missingLibrary,
+  high: t.student.high,
+  mid: t.student.mid,
+  low: t.student.low,
+};
+---
+
+<Base locale={locale} title={t.student.title} description={t.student.description}>
+  <section class="wrap page-hero narrow">
+    <div id="loading" style="text-align:center;padding:3rem 0;">
+      <p>{t.student.loading}</p>
+    </div>
+
+    <div id="auth-section" style="display:none;">
+      <div class="auth-box">
+        <h1 id="auth-title" style="font-size:2rem">{t.student.signIn}</h1>
+        <p id="auth-error" class="status" role="status"></p>
+        <form id="auth-form">
+          <label for="full-name" style="display:none">{t.student.name}</label>
+          <input id="full-name" type="text" autocomplete="name" placeholder={t.student.name} style="display:none" />
+          <label for="email">{t.student.email}</label>
+          <input id="email" type="email" autocomplete="email" required />
+          <label for="password">{t.student.password}</label>
+          <input id="password" type="password" autocomplete="current-password" required />
+          <button class="btn btn-green" type="submit" id="auth-btn" style="width:100%">{t.student.enter}</button>
+        </form>
+        <p class="auth-toggle">
+          <span id="toggle-text">{t.student.noAccount}</span>
+          <a id="toggle-link" href="#cuenta">{t.student.create}</a>
+        </p>
+      </div>
+    </div>
+
+    <div id="locked-section" style="display:none;">
+      <div class="locked-box">
+        <h1>{t.student.lockedTitle}</h1>
+        <p>{t.student.lockedBody}</p>
+        <a class="btn btn-gold" href={pageHref(locale, 'cursos')}>{t.student.seeCourses}</a>
+      </div>
+    </div>
+
+    <div id="course-section" style="display:none;">
+      <div class="user-bar">
+        <span id="user-email"></span>
+        <button class="btn btn-line" type="button" onclick="logout()">{t.student.logout}</button>
+      </div>
+      <p class="eyebrow">{t.student.kicker}</p>
+      <h1>{t.student.courseTitle}</h1>
+      <p class="lead">{t.student.courseSubtitle}</p>
+      <p class="placeholder">{t.student.banner}</p>
+      <!-- TODO: welcome video from the doctors is not published -->
+      <div class="welcome-box">
+        <div class="video-soon">
+          <div>
+            <strong class="flag">{t.student.videoSoon}</strong>
+            <p>{t.student.videoLabel}</p>
+          </div>
+        </div>
+        <p>{t.student.welcome}</p>
+      </div>
+      <div class="quiz">
+        <h2>{t.student.quizTitle}</h2>
+        <p>{t.student.quizLead}</p>
+        <form id="quizForm">
+          {quizQuestions.map((question, index) => (
+            <fieldset class="question" style="border:0;padding:0 0 1rem;margin:0 0 1rem;border-bottom:1px solid var(--line)">
+              <legend style="font-weight:750;margin-bottom:0.6rem">{index + 1}. {question.prompt[locale]}</legend>
+              <div class="options">
+                {question.options.map((option) => (
+                  <label>
+                    <input type="radio" name={question.id} value={option.value} />
+                    {option[locale]}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+          <button class="btn btn-green" type="submit">{t.student.submit}</button>
+        </form>
+        <div id="results" style="display:none">
+          <h3>{t.student.done}</h3>
+          <div class="score" id="scoreDisplay">0/10</div>
+          <p id="feedback"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script is:inline define:vars={{ studentConfig }}>
+    window.STUDENT_CONFIG = studentConfig;
+  </script>
+  <script is:inline src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script is:inline src={asset('student.js')}></script>
+</Base>

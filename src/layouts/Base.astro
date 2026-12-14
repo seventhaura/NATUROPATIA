@@ -1,0 +1,122 @@
+---
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { address, doctors, facebookUrl, sabionetUrl } from '../data/contact';
+import { useCopy } from '../i18n';
+import { asset, localeSwitch, type Locale } from '../lib/paths';
+import { ClientRouter } from 'astro:transitions';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+const { locale, title, description, noindex = false } = Astro.props;
+const t = useCopy(locale);
+const fullTitle = title.includes(t.siteName) ? title : `${title} · ${t.siteName}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL(asset('media/og.jpg'), Astro.site);
+const other: Locale = locale === 'es' ? 'en' : 'es';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOrganization',
+  name: 'Instituto Internacional de Naturopatía',
+  alternateName: [
+    'Centro de Cultura y Bienestar',
+    'Instituto Internacional de Cultura y Bienestar',
+    'International Culture & Wellness Institute',
+    'ICWI',
+    'Centro Natural de Integración',
+  ],
+  url: 'https://seventhaura.com/NATUROPATIA/',
+  logo: new URL(asset('media/logo.webp'), Astro.site).href,
+  image: image.href,
+  description,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: address.line,
+    addressLocality: 'Houston',
+    addressRegion: 'TX',
+    postalCode: '77040',
+    addressCountry: 'US',
+  },
+  areaServed: ['Houston', 'Dallas'],
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '09:00',
+      closes: '19:00',
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Saturday', 'Sunday'],
+      opens: '08:00',
+      closes: '18:00',
+    },
+  ],
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      name: doctors.frania.name,
+      telephone: doctors.frania.tel,
+      email: doctors.frania.email,
+      contactType: 'customer service',
+      availableLanguage: 'Spanish',
+    },
+    {
+      '@type': 'ContactPoint',
+      name: doctors.nestor.name,
+      telephone: doctors.nestor.tel,
+      email: doctors.nestor.email,
+      contactType: 'customer service',
+      availableLanguage: 'Spanish',
+    },
+  ],
+  sameAs: [facebookUrl, sabionetUrl, 'https://naturalintegra.us/'],
+};
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="alternate" hreflang="es" href={new URL(localeSwitch(Astro.url.pathname, 'es'), Astro.site).href} />
+    <link rel="alternate" hreflang="en" href={new URL(localeSwitch(Astro.url.pathname, 'en'), Astro.site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(localeSwitch(Astro.url.pathname, 'es'), Astro.site).href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={locale === 'es' ? 'es_US' : 'en_US'} />
+    <meta property="og:site_name" content={t.siteName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={image.href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image.href} />
+    <meta name="theme-color" content="#2c4a34" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href={asset('favicon.ico')} sizes="32x32" />
+    <link rel="apple-touch-icon" href={asset('media/apple-touch.png')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,750;1,6..12,400&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip" href="#main">{locale === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
+    <Header locale={locale} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+  </body>
+</html>

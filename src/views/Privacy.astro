@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { useCopy } from '../i18n';
+import type { Locale } from '../lib/paths';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useCopy(locale);
+---
+
+<Base locale={locale} title={t.privacy.title} description={t.privacy.description}>
+  <section class="wrap page-hero prose">
+    <p class="eyebrow">{t.privacy.eyebrow}</p>
+    <h1>{t.privacy.h1}</h1>
+    {t.privacy.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  </section>
+</Base>
