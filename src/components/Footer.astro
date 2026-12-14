@@ -1,0 +1,66 @@
+---
+import { address, doctors, facebookUrl, hours, infoSiteUrl, sabionetUrl } from '../data/contact';
+import { useCopy } from '../i18n';
+import { pageHref, type Locale } from '../lib/paths';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useCopy(locale);
+const year = 2026;
+---
+
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <h2>{t.siteName}</h2>
+      <p>{t.footer.blurb}</p>
+      <p>{t.icwi}</p>
+    </div>
+    <div>
+      <h2>{t.footer.visit}</h2>
+      <p>
+        {address.line}<br />
+        {address.city}
+      </p>
+      <ul>
+        <li><a href={`tel:${doctors.frania.tel}`}>{doctors.frania.name}<br />{doctors.frania.phoneDisplay}</a></li>
+        <li><a href={`tel:${doctors.nestor.tel}`}>{doctors.nestor.name}<br />{doctors.nestor.phoneDisplay}</a></li>
+      </ul>
+      <ul class="hours">
+        {hours.map((row) => (
+          <li><span>{row.days[locale]}</span> <span>{row.time[locale]}</span></li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h2>{t.footer.explore}</h2>
+      <ul>
+        <li><a href={pageHref(locale, 'nosotros')}>{t.nav.about}</a></li>
+        <li><a href={pageHref(locale, 'cursos')}>{t.nav.courses}</a></li>
+        <li><a href={pageHref(locale, 'clases')}>{t.nav.classes}</a></li>
+        <li><a href={pageHref(locale, 'citas')}>{t.nav.appointments}</a></li>
+        <li><a href={pageHref(locale, 'tienda')}>{t.nav.shop}</a></li>
+        <li><a href={pageHref(locale, 'credenciales')}>{t.nav.credentials}</a></li>
+        <li><a href={pageHref(locale, 'contacto')}>{t.nav.contact}</a></li>
+        <li><a href={pageHref(locale, 'preguntas')}>{t.nav.faq}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>{t.footer.notice}</h2>
+      <ul>
+        <li><a href={pageHref(locale, 'aviso')}>{t.nav.disclaimer}</a></li>
+        <li><a href={pageHref(locale, 'privacidad')}>{t.nav.privacy}</a></li>
+        <li><a href={pageHref(locale, 'curso-fundamentos')} data-astro-reload>{t.nav.students}</a> <span>({t.footer.studentsNote})</span></li>
+        <li><a href={facebookUrl} rel="noopener noreferrer">{t.footer.facebook}</a></li>
+        <li><a href={sabionetUrl} rel="noopener noreferrer">{t.footer.sabionet}</a></li>
+        <li><a href={infoSiteUrl} rel="noopener noreferrer">{t.footer.info}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p>© {year} {t.footer.rights}</p>
+    <p><a href={pageHref(locale, 'aviso')}>{t.nav.disclaimer}</a></p>
+  </div>
+</footer>

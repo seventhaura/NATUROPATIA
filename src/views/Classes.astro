@@ -1,0 +1,72 @@
+---
+import ReachForm from '../components/ReachForm.astro';
+import Base from '../layouts/Base.astro';
+import { doctors } from '../data/contact';
+import { scanner, subjects } from '../data/curriculum';
+import { useCopy } from '../i18n';
+import { asset, pageHref, type Locale } from '../lib/paths';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useCopy(locale);
+---
+
+<Base locale={locale} title={t.classesPage.title} description={t.classesPage.description}>
+  <section class="wrap page-hero">
+    <p class="eyebrow">{t.classesPage.eyebrow}</p>
+    <h1>{t.classesPage.h1}</h1>
+    <p class="lead">{t.classesPage.lead}</p>
+    <div class="actions">
+      <a class="btn btn-green" href="#inscripcion">{t.classesPage.formTitle}</a>
+      <a class="btn btn-gold" href={pageHref(locale, 'citas')}>{t.cta.book}</a>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid-2">
+      <img src={asset('media/class-lecture.webp')} width="1400" height="840" alt={t.galleryAlts[1]} style="border-radius:1.5rem 3.5rem" />
+      <div class="stack">
+        <!-- TODO: confirm the next in-person start date. Published notices conflict. -->
+        <article class="card placeholder">
+          <h2>{t.classesPage.datesTitle}</h2>
+          <p>{t.classesPage.dates}</p>
+          <p><a href={`tel:${doctors.nestor.tel}`}>{doctors.nestor.phoneDisplay}</a> · <a href={`tel:${doctors.frania.tel}`}>{doctors.frania.phoneDisplay}</a></p>
+        </article>
+        <!-- TODO: in-person tuition is not published -->
+        <article class="card">
+          <h2>{t.classesPage.priceTitle}</h2>
+          <p>{t.classesPage.price}</p>
+          <p>{t.common.dallasNote}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="section section-moss">
+    <div class="wrap">
+      <h2>{t.classesPage.planTitle}</h2>
+      <p>{t.classesPage.planLead}</p>
+      <div class="faq">
+        {subjects.map((subject) => (
+          <details>
+            <summary>
+              {subject.name[locale]}
+              {subject.pending && <span class="flag">{t.common.soon}</span>}
+            </summary>
+            <p>{subject.body[locale]}</p>
+            {subject.pending && <p class="placeholder"><strong>{t.common.soon}.</strong></p>}
+          </details>
+        ))}
+      </div>
+      <article class="card" style="margin-top:1rem">
+        <h3>{t.classesPage.scannerTitle}</h3>
+        <p><strong>{scanner.name[locale]}.</strong> {scanner.body[locale]}</p>
+      </article>
+    </div>
+  </section>
+  <section class="section" id="inscripcion">
+    <div class="wrap narrow">
+      <h2>{t.classesPage.formTitle}</h2>
+      <p>{t.classesPage.formLead}</p>
+      <ReachForm locale={locale} kind="clase" />
+    </div>
+  </section>
+</Base>

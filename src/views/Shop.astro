@@ -1,0 +1,41 @@
+---
+import ReachForm from '../components/ReachForm.astro';
+import Base from '../layouts/Base.astro';
+import { useCopy } from '../i18n';
+import { pageHref, type Locale } from '../lib/paths';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useCopy(locale);
+---
+
+<Base locale={locale} title={t.shop.title} description={t.shop.description}>
+  <section class="wrap page-hero">
+    <!-- TODO: replace sample products when the institute publishes a real catalog -->
+    <p class="eyebrow">{t.shop.eyebrow}</p>
+    <h1>{t.shop.h1}</h1>
+    <p class="lead">{t.shop.lead}</p>
+    <p class="placeholder"><strong>{t.shop.banner}</strong></p>
+  </section>
+  <section class="section">
+    <div class="wrap grid-2">
+      {t.shop.items.map((item) => (
+        <article class="card">
+          <span class="sample-flag">{t.common.sample}</span>
+          <h2>{item.name}</h2>
+          <p>{item.blurb}</p>
+          <p class="meta">{t.shop.price}</p>
+          <button class="btn btn-line" type="button" data-pick-product={item.name}>{t.shop.ask}</button>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="section" id="pedido">
+    <div class="wrap narrow">
+      <h2>{t.shop.formTitle}</h2>
+      <p>{t.shop.formLead}</p>
+      <ReachForm locale={locale} kind="pedido" />
+      <p><a href={pageHref(locale, 'contacto')}>{t.nav.contact}</a></p>
+    </div>
+  </section>
+</Base>

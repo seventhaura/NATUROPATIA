@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { useCopy } from '../i18n';
+import { pageHref, type Locale } from '../lib/paths';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useCopy(locale);
+---
+
+<Base locale={locale} title={t.disclaimer.title} description={t.disclaimer.description}>
+  <section class="wrap page-hero prose">
+    <p class="eyebrow">{t.disclaimer.eyebrow}</p>
+    <h1>{t.disclaimer.h1}</h1>
+    {t.disclaimer.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    <a class="btn btn-gold" href={pageHref(locale, 'citas')}>{t.cta.book}</a>
+  </section>
+</Base>

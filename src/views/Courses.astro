@@ -1,0 +1,30 @@
+---
+import CourseCard from '../components/CourseCard.astro';
+import Base from '../layouts/Base.astro';
+import { courses } from '../data/courses';
+import { sabionetUrl } from '../data/contact';
+import { useCopy } from '../i18n';
+import { pageHref, type Locale } from '../lib/paths';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useCopy(locale);
+---
+
+<Base locale={locale} title={t.coursesPage.title} description={t.coursesPage.description}>
+  <section class="wrap page-hero">
+    <p class="eyebrow">{t.coursesPage.eyebrow}</p>
+    <h1>{t.coursesPage.h1}</h1>
+    <p class="lead">{t.coursesPage.lead}</p>
+    <p>{t.coursesPage.freeNote} {t.coursesPage.paidNote}</p>
+    <div class="actions">
+      <a class="btn btn-green" href={sabionetUrl} rel="noopener noreferrer">{t.common.openCourse}</a>
+      <a class="btn btn-gold" href={pageHref(locale, 'citas')}>{t.cta.book}</a>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid-2">
+      {courses.map((course) => <CourseCard course={course} locale={locale} />)}
+    </div>
+  </section>
+</Base>

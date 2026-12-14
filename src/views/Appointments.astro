@@ -1,0 +1,36 @@
+---
+import ReachForm from '../components/ReachForm.astro';
+import Base from '../layouts/Base.astro';
+import { doctors } from '../data/contact';
+import { useCopy } from '../i18n';
+import { asset, type Locale } from '../lib/paths';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useCopy(locale);
+---
+
+<Base locale={locale} title={t.appointments.title} description={t.appointments.description}>
+  <section class="wrap page-hero">
+    <p class="eyebrow">{t.appointments.eyebrow}</p>
+    <h1>{t.appointments.h1}</h1>
+    <p class="lead">{t.appointments.lead}</p>
+  </section>
+  <section class="section">
+    <div class="wrap grid-2 appt-layout">
+      <div>
+        <!-- TODO: appointment prices and durations are not published -->
+        <p class="placeholder"><strong>{locale === 'es' ? 'Sin tarifa publicada.' : 'No published fee.'}</strong> {t.appointments.priceNote}</p>
+        <div class="card" style="margin-top:1rem">
+          <h2>{locale === 'es' ? 'O llame ahora' : 'Or call now'}</h2>
+          <p><a href={`tel:${doctors.nestor.tel}`}>{doctors.nestor.name}<br />{doctors.nestor.phoneDisplay}</a></p>
+          <p><a href={`tel:${doctors.frania.tel}`}>{doctors.frania.name}<br />{doctors.frania.phoneDisplay}</a></p>
+        </div>
+        <img src={asset('media/class-study.webp')} width="1400" height="1050" alt={t.galleryAlts[5]} loading="lazy" style="margin-top:1rem;border-radius:1.4rem 3rem" />
+      </div>
+      <div class="card appt-form">
+        <ReachForm locale={locale} kind="cita" />
+      </div>
+    </div>
+  </section>
+</Base>

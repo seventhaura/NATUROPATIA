@@ -1,0 +1,113 @@
+---
+import { doctors } from '../data/contact';
+import { useCopy } from '../i18n';
+import { asset, isCurrent, localeSwitch, pageHref, type Locale } from '../lib/paths';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useCopy(locale);
+const other: Locale = locale === 'es' ? 'en' : 'es';
+const path = Astro.url.pathname;
+const links = [
+  ['', t.nav.home],
+  ['nosotros', locale === 'es' ? 'Instituto' : 'Institute'],
+  ['cursos', locale === 'es' ? 'Cursos' : 'Courses'],
+  ['clases', locale === 'es' ? 'Clases' : 'Classes'],
+  ['tienda', t.nav.shop],
+  ['contacto', t.nav.contact],
+] as const;
+---
+
+<div class="announce">
+  <p>
+    {t.home.announce}
+    <a href={`tel:${doctors.frania.tel}`}>{t.home.announceLink}</a>
+  </p>
+</div>
+<header class="site-header">
+  <div class="header-top">
+    <a class="brand" href={pageHref(locale)}>
+      <img src={asset('media/logo.webp')} width="651" height="665" alt="" />
+      <span>
+        <span class="brand-name">{t.siteName}</span>
+        <span class="brand-sub">{t.shortPlace}</span>
+      </span>
+    </a>
+    <nav class="desk-nav" aria-label={t.nav.primary}>
+      {links.map(([slug, label]) => {
+        const href = pageHref(locale, slug);
+        return (
+          <a href={href} aria-current={isCurrent(path, href) ? 'page' : undefined}>
+            {label}
+          </a>
+        );
+      })}
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-gold desk-cta" href={pageHref(locale, 'citas')}>{t.cta.book}</a>
+      <a class="btn btn-green desk-cta" href={pageHref(locale, 'cursos')}>{t.cta.courses}</a>
+      <a class="lang" href={localeSwitch(path, other)} hrefLang={other}>{t.langName}</a>
+      <button
+        class="menu-btn"
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        {t.nav.menu}
+      </button>
+    </div>
+  </div>
+  <div class="header-cta-bar">
+    <a class="btn btn-gold" href={pageHref(locale, 'citas')}><span class="full">{t.cta.book}</span><span class="short">{t.cta.bookShort}</span></a>
+    <a class="btn btn-green" href={pageHref(locale, 'cursos')}><span class="full">{t.cta.courses}</span><span class="short">{t.cta.coursesShort}</span></a>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav" hidden aria-label={t.nav.mobile}>
+    {links.map(([slug, label]) => (
+      <a href={pageHref(locale, slug)}>{label}</a>
+    ))}
+    <a href={pageHref(locale, 'citas')}>{t.nav.appointments}</a>
+    <a href={pageHref(locale, 'credenciales')}>{t.nav.credentials}</a>
+    <a href={pageHref(locale, 'preguntas')}>{t.nav.faq}</a>
+    <a href={pageHref(locale, 'curso-fundamentos')} data-astro-reload>{t.nav.students}</a>
+  </nav>
+</header>
+
+<script>
+  const nav = () => document.getElementById('mobile-nav');
+  const button = () => document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+
+  function closeMenu() {
+    const panel = nav();
+    const toggle = button();
+    if (!panel || !toggle) return;
+    panel.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.textContent = toggle.dataset.labelOpen || toggle.textContent || '';
+  }
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement | null;
+    const toggle = target?.closest<HTMLButtonElement>('[data-menu-toggle]');
+    if (toggle) {
+      const panel = nav();
+      if (!panel) return;
+      const open = panel.hidden;
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!toggle.dataset.labelOpen) toggle.dataset.labelOpen = toggle.textContent || 'Menu';
+      if (!toggle.dataset.labelClose) toggle.dataset.labelClose = document.documentElement.lang === 'en' ? 'Close' : 'Cerrar';
+      toggle.textContent = open ? toggle.dataset.labelClose : toggle.dataset.labelOpen;
+      return;
+    }
+    if (target?.closest('#mobile-nav a')) closeMenu();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMenu();
+  });
+
+  document.addEventListener('astro:page-load', () => closeMenu());
+</script>

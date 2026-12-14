@@ -1,0 +1,142 @@
+---
+import CourseCard from '../components/CourseCard.astro';
+import Base from '../layouts/Base.astro';
+import { doctors } from '../data/contact';
+import { courses } from '../data/courses';
+import { nestorBio } from '../data/contact';
+import { subjects } from '../data/curriculum';
+import { useCopy } from '../i18n';
+import { asset, pageHref, type Locale } from '../lib/paths';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useCopy(locale);
+const featured = [courses[0], courses[1], courses[2]];
+---
+
+<Base locale={locale} title={t.home.title} description={t.home.description}>
+  <section class="wrap hero">
+    <div class="reveal">
+      <p class="eyebrow">{t.home.eyebrow}</p>
+      <h1>{t.home.h1}</h1>
+      <p class="lead">{t.home.lead}</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href={pageHref(locale, 'citas')}>{t.cta.book}</a>
+        <a class="btn btn-green" href={pageHref(locale, 'cursos')}>{t.cta.courses}</a>
+      </div>
+      <div class="hero-phones">
+        <a href={`tel:${doctors.frania.tel}`}>{doctors.frania.name} · {doctors.frania.phoneDisplay}</a>
+        <a href={`tel:${doctors.nestor.tel}`}>{doctors.nestor.name} · {doctors.nestor.phoneDisplay}</a>
+      </div>
+    </div>
+    <div class="hero-media reveal">
+      <svg class="blob" viewBox="0 0 200 200" aria-hidden="true">
+        <path fill="currentColor" d="M44.6,-64.2C57.4,-55.4,67.2,-42.2,73.4,-27.4C79.6,-12.6,82.2,3.8,78.4,18.6C74.6,33.4,64.4,46.6,51.6,56.4C38.8,66.2,23.4,72.6,7.2,74.8C-9,77,-26,75,-39.8,67.2C-53.6,59.4,-64.2,45.8,-70.2,30.4C-76.2,15,-77.6,-2.2,-73.2,-17.8C-68.8,-33.4,-58.6,-47.4,-45.6,-56.2C-32.6,-65,-16.3,-68.6,-0.2,-68.3C15.9,-68,31.8,-73,44.6,-64.2Z" transform="translate(100 100)" />
+      </svg>
+      <img
+        src={asset('media/hero-group.webp')}
+        width="1600"
+        height="1200"
+        alt={t.home.photoAlt}
+        fetchpriority="high"
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{t.home.pathsTitle}</h2>
+      <div class="grid-3">
+        <article class="card path-card">
+          <h3>{t.home.pathCoursesTitle}</h3>
+          <p>{t.home.pathCoursesText}</p>
+          <a class="btn btn-green" href={pageHref(locale, 'cursos')}>{t.home.pathCoursesCta}</a>
+        </article>
+        <article class="card path-card">
+          <h3>{t.home.pathClassesTitle}</h3>
+          <p>{t.home.pathClassesText}</p>
+          <a class="btn btn-line" href={pageHref(locale, 'clases')}>{t.home.pathClassesCta}</a>
+        </article>
+        <article class="card path-card">
+          <h3>{t.home.pathVisitTitle}</h3>
+          <p>{t.home.pathVisitText}</p>
+          <a class="btn btn-gold" href={pageHref(locale, 'citas')}>{t.home.pathVisitCta}</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-moss">
+    <div class="wrap grid-2">
+      <div>
+        <h2>{t.home.doctorsTitle}</h2>
+        <p>{t.home.doctorsLead}</p>
+        <div class="stack">
+          <article class="card person">
+            <div class="avatar" aria-hidden="true">NL</div>
+            <div>
+              <h3>{doctors.nestor.name}</h3>
+              <p class="meta">{t.home.nestorRole}</p>
+              <p>{nestorBio[locale]}</p>
+              <a href={pageHref(locale, 'credenciales')}>{t.nav.credentials}</a>
+            </div>
+          </article>
+          <article class="card person">
+            <div class="avatar" aria-hidden="true">FP</div>
+            <div>
+              <h3>{doctors.frania.name}</h3>
+              <p class="meta">{t.home.franiaRole}</p>
+              <!-- TODO: biography for Dra. Frania Parada is not published -->
+              <p class="placeholder"><strong>{t.common.soon}.</strong> {t.home.franiaMissing}</p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div>
+        <p class="quote-band">{t.home.quote}<span>{t.home.quoteBy}</span></p>
+        <h2 style="margin-top:1.6rem">{t.home.subjectsTitle}</h2>
+        <p>{t.home.subjectsLead}</p>
+        <ul class="chips">
+          {subjects.map((subject) => (
+            <li><a href={pageHref(locale, 'clases')}>{subject.name[locale]}</a></li>
+          ))}
+        </ul>
+        <p style="margin-top:1rem"><a class="btn btn-line" href={pageHref(locale, 'clases')}>{t.home.subjectsCta}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="kicker-row">
+        <h2>{t.home.coursesTitle}</h2>
+        <a href={pageHref(locale, 'cursos')}>{t.home.allCourses}</a>
+      </div>
+      <p>{t.home.coursesLead}</p>
+      <div class="grid-3">
+        {featured.map((course) => <CourseCard course={course} locale={locale} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ink">
+    <div class="wrap grid-2">
+      <div>
+        <h2>{t.home.visitTitle}</h2>
+        <p>{t.home.visitLead}</p>
+        <div class="actions">
+          <a class="btn btn-gold" href={pageHref(locale, 'citas')}>{t.cta.book}</a>
+          <a class="btn btn-line" href={pageHref(locale, 'contacto')} style="color:#f4f7f2;border-color:#f4f7f2">{t.nav.contact}</a>
+        </div>
+      </div>
+      <img
+        src={asset('media/class-banner.webp')}
+        width="1600"
+        height="900"
+        alt={t.about.photoAlt}
+        loading="lazy"
+        style="border-radius:1.4rem 3.2rem 1.4rem 2.2rem"
+      />
+    </div>
+  </section>
+</Base>

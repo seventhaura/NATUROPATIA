@@ -1,0 +1,51 @@
+---
+import ReachForm from '../components/ReachForm.astro';
+import Base from '../layouts/Base.astro';
+import { address, doctors, facebookUrl, hours } from '../data/contact';
+import { useCopy } from '../i18n';
+import type { Locale } from '../lib/paths';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useCopy(locale);
+---
+
+<Base locale={locale} title={t.contact.title} description={t.contact.description}>
+  <section class="wrap page-hero">
+    <p class="eyebrow">{t.contact.eyebrow}</p>
+    <h1>{t.contact.h1}</h1>
+    <p class="lead">{t.contact.lead}</p>
+  </section>
+  <section class="section">
+    <div class="wrap grid-2">
+      <div class="stack">
+        <article class="card">
+          <h2>{t.common.address}</h2>
+          <p>{address.full}</p>
+          <p><a href={address.mapsLink} rel="noopener noreferrer">{locale === 'es' ? 'Abrir el mapa' : 'Open the map'}</a></p>
+          <p>{t.common.dallasNote}</p>
+        </article>
+        <article class="card">
+          <h2>{t.common.phones}</h2>
+          <p><a href={`tel:${doctors.frania.tel}`}>{doctors.frania.name}</a><br />{doctors.frania.phoneDisplay}<br /><a href={`mailto:${doctors.frania.email}`}>{doctors.frania.email}</a></p>
+          <p><a href={`tel:${doctors.nestor.tel}`}>{doctors.nestor.name}</a><br />{doctors.nestor.phoneDisplay}<br /><a href={`mailto:${doctors.nestor.email}`}>{doctors.nestor.email}</a></p>
+        </article>
+        <article class="card">
+          <h2>{t.common.hours}</h2>
+          <ul class="hours">
+            {hours.map((row) => (
+              <li><span>{row.days[locale]}</span><span>{row.time[locale]}</span></li>
+            ))}
+          </ul>
+          <p><a href={facebookUrl} rel="noopener noreferrer">Facebook · Cultura y Bienestar</a></p>
+        </article>
+        <iframe class="map" title={t.contact.mapTitle} src={address.mapsEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="card">
+        <h2>{t.contact.formTitle}</h2>
+        <p>{t.contact.formLead}</p>
+        <ReachForm locale={locale} kind="contacto" />
+      </div>
+    </div>
+  </section>
+</Base>
