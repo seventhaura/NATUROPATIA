@@ -59,16 +59,16 @@ export const es = {
     email: 'Correo',
     message: 'Mensaje',
     optional: 'opcional',
-    dallasNote:
+    addressNote:
       'La dirección del instituto es 8233 Windfern Rd, Houston, TX 77040.',
   },
   home: {
     title: 'Instituto Internacional de Naturopatía',
     description:
       'Instituto de naturopatía en Houston, Texas. Clases, cursos en línea y cita con el Dr. Néstor Lepe y la Dra. Frania Parada.',
-    announce: 'Clases presenciales en Houston y Dallas.',
+    announce: 'Clases presenciales en Houston.',
     announceLink: 'Reserve su lugar',
-    eyebrow: 'Houston y Dallas',
+    eyebrow: 'Houston',
     h1: 'Un lugar para formar naturópatas holísticos',
     lead: 'La solución es aprender algo nuevo cada día. El Dr. Néstor Lepe y la Dra. Frania Parada comparten la práctica del instituto: clases, cursos en línea y atención individual.',
     photoAlt: 'Grupo del instituto en un salón de clases.',
@@ -76,8 +76,8 @@ export const es = {
     pathCoursesTitle: 'Cursos en línea',
     pathCoursesText: 'Ocho cursos publicados en Sabionet. Tres cuestan $220 USD y cinco están gratis. La inscripción y el acceso son en esa plataforma.',
     pathCoursesCta: 'Ver los cursos',
-    pathClassesTitle: 'Clases en Houston y Dallas',
-    pathClassesText: 'Herbología, iridología, nutrición, homeopatía, anatomía, reflexología y más. Las clases se imparten en Houston y en Dallas. Los cursos en línea están abiertos.',
+    pathClassesTitle: 'Clases en Houston',
+    pathClassesText: 'Herbología, iridología, nutrición, homeopatía, anatomía, reflexología y más. Las clases se imparten en Houston. Los cursos en línea están abiertos.',
     pathClassesCta: 'Ver materias y apartar lugar',
     pathVisitTitle: 'Cita con los doctores',
     pathVisitText: 'Elija al Dr. Néstor Lepe o a la Dra. Frania Parada, el motivo y una fecha. El mensaje sale por correo.',
@@ -137,23 +137,19 @@ export const es = {
     title: 'Clases presenciales',
     description:
       'Materias del instituto y un formulario para apartar lugar por correo.',
-    eyebrow: 'Houston y Dallas',
+    eyebrow: 'Houston',
     h1: 'Clases presenciales',
-    lead: 'El instituto forma y capacita a quienes desean ser naturópatas holísticos. Las clases se imparten en Houston y en Dallas, y los cursos en línea están abiertos.',
+    lead: 'El instituto forma y capacita a quienes desean ser naturópatas holísticos. Las clases se imparten en Houston, y los cursos en línea están abiertos.',
     datesTitle: 'Próxima fecha: por confirmar',
     dates:
-      'En el sitio del instituto conviven tres avisos: clases en abril en Houston y Dallas, próximo inicio en marzo de 2026 en Houston, e inicio en septiembre de 2025 en Houston y Dallas. No coinciden. Hay que confirmar la próxima fecha por teléfono.',
+      'La próxima fecha de clases en Houston no está publicada. Hay que confirmarla por teléfono.',
     priceTitle: 'Colegiatura: no publicada',
     price: 'El sitio del instituto no publica el costo de las clases presenciales. Se pregunta al reservar.',
     planTitle: 'Materias a enseñar',
     planLead: 'Textos tomados de la página de cursos del instituto, con la ortografía corregida y el sentido igual.',
     scannerTitle: 'También anuncian el escáner',
     formTitle: 'Apartar un lugar',
-    formLead: 'Diga si quiere estudiar en Houston o en Dallas. El mensaje se prepara por correo para los dos doctores.',
-    city: 'Ciudad',
-    cityHouston: 'Houston',
-    cityDallas: 'Dallas',
-    cityEither: 'Todavía no lo sé',
+    formLead: 'Las clases son en Houston. El mensaje se prepara por correo para los dos doctores.',
     interest: 'Qué le interesa estudiar',
   },
   appointments: {
@@ -237,7 +233,7 @@ export const es = {
       },
       {
         q: '¿Dónde son las clases presenciales?',
-        a: 'Las clases se imparten en Houston y en Dallas. La dirección del instituto es 8233 Windfern Rd, Houston, TX 77040.',
+        a: 'Las clases se imparten en Houston. La dirección del instituto es 8233 Windfern Rd, Houston, TX 77040.',
       },
       {
         q: '¿Cuánto cuestan los cursos en línea?',

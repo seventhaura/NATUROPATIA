@@ -66,7 +66,7 @@ export function buildPayload(lang: ReachLang, kind: string, raw: Fields): ReachP
         ? 'I would like a place in the in-person classes.'
         : 'Quisiera un lugar en las clases presenciales.',
     );
-    lines.push(`${en ? 'City' : 'Ciudad'}: ${text(raw.city)}`);
+    lines.push(`${en ? 'City' : 'Ciudad'}: Houston`);
     lines.push(`${en ? 'Interest' : 'Interés'}: ${text(raw.interest)}`);
   } else if (kind === 'pedido') {
     subject = en ? `Product request — ${name}` : `Pedido de producto — ${name}`;

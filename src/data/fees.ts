@@ -1,53 +1,53 @@
 import type { Locale } from '../lib/paths';
 
-/** Mid-market Houston figures for the client to confirm. Not the clinic’s published fees. */
+/** TODO-CLIENT-CONFIRM: mid-market Houston figures, raised 30% and rounded to $5. Not the clinic’s published fees. */
 export const fees = [
   {
     id: 'inicial',
     minutes: 90,
-    usd: 175,
+    usd: 230,
     name: { es: 'Consulta inicial de salud natural', en: 'Initial natural-health visit' },
   },
   {
     id: 'seguimiento',
     minutes: 45,
-    usd: 95,
+    usd: 125,
     name: { es: 'Consulta de seguimiento', en: 'Follow-up visit' },
   },
   {
     id: 'iridologia',
     minutes: 60,
-    usd: 145,
+    usd: 190,
     name: { es: 'Sesión de iridología', en: 'Iridology session' },
   },
   {
     id: 'biomagnetismo',
     minutes: 60,
-    usd: 120,
+    usd: 155,
     name: { es: 'Biomagnetismo', en: 'Biomagnetism' },
   },
   {
     id: 'auriculo',
     minutes: 40,
-    usd: 80,
+    usd: 105,
     name: { es: 'Auriculoterapia', en: 'Auriculotherapy' },
   },
   {
     id: 'reflex',
     minutes: 60,
-    usd: 75,
+    usd: 100,
     name: { es: 'Reflexología', en: 'Reflexology' },
   },
   {
     id: 'ventosas',
     minutes: 45,
-    usd: 85,
+    usd: 110,
     name: { es: 'Ventosas y barroterapia', en: 'Cupping and clay therapy' },
   },
   {
     id: 'escaner',
     minutes: 45,
-    usd: 95,
+    usd: 125,
     name: { es: 'Escáner bioquántico', en: 'Bioquantum scan' },
   },
 ] as const;
