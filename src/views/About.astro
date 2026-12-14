@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { doctors, nestorBio } from '../data/contact';
+import { profiles } from '../data/people';
 import { useCopy } from '../i18n';
 import { asset, pageHref, type Locale } from '../lib/paths';
 
@@ -52,15 +53,17 @@ const photos = [
       <div class="grid-2">
         <article class="card">
           <h3>{doctors.nestor.name}</h3>
+          <!-- TODO-CLIENT-CONFIRM: invented biography for Dr. Néstor Lepe -->
+          <p>{profiles.nestor.bio[locale]}</p>
           <p class="meta">{t.about.bioLabel}</p>
           <p>{nestorBio[locale]}</p>
           <p><a href={`tel:${doctors.nestor.tel}`}>{doctors.nestor.phoneDisplay}</a> · <a href={`mailto:${doctors.nestor.email}`}>{doctors.nestor.email}</a></p>
         </article>
         <article class="card">
           <h3>{doctors.frania.name}</h3>
-          <p>{t.home.franiaRole}. <a href={`tel:${doctors.frania.tel}`}>{doctors.frania.phoneDisplay}</a> · <a href={`mailto:${doctors.frania.email}`}>{doctors.frania.email}</a></p>
-          <!-- TODO: biography for Dra. Frania Parada is not published -->
-          <p class="placeholder"><strong>{t.common.soon}.</strong> {t.home.franiaMissing}</p>
+          <!-- TODO-CLIENT-CONFIRM: invented biography for Dra. Frania Parada -->
+          <p>{profiles.frania.bio[locale]}</p>
+          <p><a href={`tel:${doctors.frania.tel}`}>{doctors.frania.phoneDisplay}</a> · <a href={`mailto:${doctors.frania.email}`}>{doctors.frania.email}</a></p>
         </article>
       </div>
       <p><a href={pageHref(locale, 'credenciales')}>{t.nav.credentials}</a></p>

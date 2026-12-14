@@ -1,8 +1,9 @@
 ---
 import ReachForm from '../components/ReachForm.astro';
 import Base from '../layouts/Base.astro';
+import { products } from '../data/products';
 import { useCopy } from '../i18n';
-import { pageHref, type Locale } from '../lib/paths';
+import { asset, pageHref, type Locale } from '../lib/paths';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -11,21 +12,21 @@ const t = useCopy(locale);
 
 <Base locale={locale} title={t.shop.title} description={t.shop.description}>
   <section class="wrap page-hero">
-    <!-- TODO: replace sample products when the institute publishes a real catalog -->
+    <!-- TODO-CLIENT-CONFIRM: shop catalog, descriptions, prices, and photos are provisional until the clinic confirms its real products -->
     <p class="eyebrow">{t.shop.eyebrow}</p>
-    <h1>{t.shop.h1}</h1>
+    <h1>{locale === 'es' ? <>La <em>tienda</em></> : <>The <em>shop</em></>}</h1>
     <p class="lead">{t.shop.lead}</p>
-    <p class="placeholder"><strong>{t.shop.banner}</strong></p>
+    <p class="soon-note">{locale === 'es' ? 'WhatsApp: próximamente. El pedido sale por correo.' : 'WhatsApp: coming soon. Orders go by email.'}</p>
   </section>
   <section class="section">
-    <div class="wrap grid-2">
-      {t.shop.items.map((item) => (
-        <article class="card">
-          <span class="sample-flag">{t.common.sample}</span>
-          <h2>{item.name}</h2>
-          <p>{item.blurb}</p>
-          <p class="meta">{t.shop.price}</p>
-          <button class="btn btn-line" type="button" data-pick-product={item.name}>{t.shop.ask}</button>
+    <div class="wrap product-grid">
+      {products.map((item) => (
+        <article class="card product">
+          <img src={asset(item.image)} alt={item.alt[locale]} width="1000" height="800" loading="lazy" />
+          <h2>{item.name[locale]}</h2>
+          <p>{item.blurb[locale]}</p>
+          <p class="usd">${item.usd}</p>
+          <button class="btn btn-line" type="button" data-pick-product={`${item.name[locale]} · $${item.usd}`}>{t.shop.ask}</button>
         </article>
       ))}
     </div>
